@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="ca"><head><meta charset="utf-8">
+<title>ChordLinks</title>
+<meta name="description" content="Compon amb guitarra, ukelele i piano mentre aprens música: tria els acords, el ritme i escolta la teva cançó.">
+<link rel="canonical" href="https://chordlinks.einesobertes.cat/">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1f2d5c">
+<meta name="apple-mobile-web-app-title" content="ChordLinks">
+<meta property="og:title" content="ChordLinks">
+<meta property="og:description" content="Compon amb guitarra, ukelele i piano mentre aprens música: tria els acords, el ritme i escolta la teva cançó.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chordlinks.einesobertes.cat/">
+<meta property="og:image" content="https://chordlinks.einesobertes.cat/icons/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="ChordLinks is a songwriting tool in Catalan, Spanish and English for guitar, ukulele and piano. It works in five steps: pick a main note, listen to the main chords, choose a chord idea, set the rhythm, then play and edit the song. It tells you when a progression fits the key and when a chord change is unusual, and why. Tap a chord on a harmony map to hear it, see its fingering and which chords can follow, then build and play a progression. On guitar and ukulele you can also write your own strumming pattern with up, down and muted strokes. Three levels, from beginner to advanced, with short explanations you can hear and a solar system and circle of fifths that show the diatonic chords. Light page in night blue and coral. Also: chord progression builder, chord finder, harmony chart.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/* Radix Themes 3.3.0 tokens: accent indigo, gray slate, radius medium, light appearance */
+:root,:root[data-theme]{color-scheme:light;
+--gray-1:#fcfcfd;--gray-2:#f9f9fb;--gray-3:#f0f0f3;--gray-4:#e8e8ec;--gray-5:#e0e1e6;--gray-6:#d9d9e0;--gray-7:#cdced6;--gray-8:#b9bbc6;--gray-9:#8b8d98;--gray-10:#80838d;--gray-11:#60646c;--gray-12:#1c2024;
+--gray-a2:#00005506;--gray-a3:#0000330f;--gray-a4:#00002d17;--gray-a5:#0009321f;--black-a1:#0000000d;--black-a2:#0000001a;
+--accent-1:#fcfcfe;--accent-2:#f7f8fc;--accent-3:#eef0f8;--accent-4:#e3e7f3;--accent-5:#d6dcee;--accent-6:#c6cee6;--accent-7:#b0bbda;--accent-8:#7f8dbb;--accent-9:#1f2d5c;--accent-10:#2a3a70;--accent-11:#34457f;--accent-12:#1a264d;
+/* coral: the main action and whatever is sounding; coral-graphic is for marks on white */
+--coral:#ff7a6b;--coral-hover:#ff8d80;--coral-graphic:#eb5a47;--coral-contrast:#1a264d;--accent-contrast:#fff;
+--color-background:#fff;--color-panel-solid:#fff;
+--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:40px;--space-8:48px;--space-9:64px;
+--font-size-1:12px;--font-size-2:14px;--font-size-3:16px;--font-size-4:18px;--font-size-5:20px;--font-size-6:24px;--font-size-7:28px;--font-size-8:35px;
+--line-height-1:16px;--line-height-2:20px;--line-height-3:24px;--line-height-4:26px;--line-height-5:28px;--line-height-6:30px;--line-height-7:36px;--line-height-8:40px;
+--radius-1:3px;--radius-2:4px;--radius-3:6px;--radius-4:8px;--radius-5:12px;--radius-6:16px;
+--shadow-2:0 0 0 1px var(--gray-a3),0 0 0 .5px var(--black-a1),0 1px 1px 0 var(--gray-a2),0 2px 1px -1px var(--black-a1),0 1px 3px 0 var(--black-a1);
+--shadow-4:0 0 0 1px var(--gray-a3),0 8px 40px var(--black-a1),0 12px 32px -16px var(--gray-a3)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding:var(--space-4) 0}
+body{margin:0;background:var(--color-background);color:var(--gray-12);font:var(--font-size-3)/var(--line-height-3) -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,select{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--accent-8);outline-offset:2px}
+h1{font-size:var(--font-size-6);line-height:var(--line-height-6);font-weight:700;letter-spacing:-.00625em;margin:0}
+h2{font-size:var(--font-size-5);line-height:var(--line-height-5);font-weight:700;letter-spacing:-.005em;margin:0}
+b{font-weight:700}
+.wrap{max-width:792px;margin:0 auto;padding:0 var(--space-4)}
+header{border-bottom:1px solid var(--gray-6);margin-bottom:var(--space-4)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-3);padding-block:var(--space-3)}
+header h1{margin-right:auto;display:flex;align-items:center;gap:var(--space-2)}.logo{width:32px;height:32px;flex:none}
+/* SegmentedControl */
+.seg{display:inline-flex;background:var(--gray-a3);border-radius:var(--radius-4)}
+.seg button{border:0;background:none;min-height:40px;padding:0 var(--space-3);border-radius:var(--radius-4);font-size:var(--font-size-2)}
+.seg button[aria-pressed=true]{background:var(--color-background);font-weight:500;box-shadow:inset 0 0 0 1px var(--gray-7)}
+/* Select */
+select{appearance:none;height:40px;border:1px solid var(--gray-7);border-radius:var(--radius-4);background:var(--color-background) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%231c2024' stroke-width='1.500'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 10px center;font-size:var(--font-size-2);font-weight:500;padding:0 28px 0 var(--space-3)}
+main{display:flex;flex-direction:column;gap:var(--space-5);}main.wrap{padding-bottom:var(--space-7)}main>*{width:100%}
+/* zones: dashed = tension, accent = main, outlined = borrowed */
+.zone{padding:var(--space-2) var(--space-3) var(--space-3);border-radius:var(--radius-5);border:1px solid var(--gray-7);background:var(--gray-2)}
+.zone.dom{border-style:dashed;border-color:var(--gray-9)}.zone.main{background:var(--accent-4);border-color:var(--accent-7)}
+.zh{border:0;background:none;width:100%;min-height:40px;padding:0;display:flex;align-items:center;gap:var(--space-2);font-size:var(--font-size-2);text-align:left}
+.zh b{font-size:var(--font-size-3)}.zh em{font-style:normal;font-weight:500;border-radius:var(--radius-3);padding:var(--space-1) var(--space-2);color:var(--accent-11);background:var(--color-background);box-shadow:inset 0 0 0 1px var(--accent-7)}.zh span{margin-left:auto;color:var(--gray-11)}.main .zh span{color:var(--accent-12)}
+.row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--space-2)}
+.arrows{padding:0 var(--space-3);height:28px}
+.arrows svg{display:block;margin:auto;width:16px;height:28px;stroke:var(--gray-8);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.arrows svg.on{stroke:var(--coral-graphic);stroke-width:3}
+.tile{border:0;border-radius:var(--radius-4);background:var(--color-panel-solid);box-shadow:var(--shadow-2);padding:var(--space-2) 0;height:88px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;line-height:1}
+.tile i{font-style:normal;font-size:13px;color:var(--gray-11)}
+.tile strong{font-size:var(--font-size-6);font-weight:700;letter-spacing:-.00625em}
+.tile small{font-size:13px;font-weight:500;height:13px}
+.tile.off{background:none;box-shadow:inset 0 0 0 1px var(--gray-a4);color:var(--gray-11)}.main .tile.off{color:var(--accent-12)}.main .tile.off i{color:var(--accent-12)}
+.tile.sel{background:var(--accent-9);color:var(--accent-contrast);box-shadow:none}.tile.sel i{color:inherit}
+.tile.now{outline:3px solid var(--coral-graphic);outline-offset:2px}
+.lat .tile strong{font-size:var(--font-size-5)}
+.detail{display:grid;gap:var(--space-4)}.act{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:var(--space-2) var(--space-4);align-items:center;border:1px solid var(--gray-6);border-radius:var(--radius-5);background:var(--color-panel-solid);padding:var(--space-4)}
+.card.piano{grid-template-columns:minmax(0,1fr)}
+.name{font-size:var(--font-size-8);font-weight:700;letter-spacing:-.01em;line-height:var(--line-height-8);margin:0}
+.card p{margin:0}.notes{color:var(--gray-11)}
+.pos{display:flex;align-items:center;gap:var(--space-2);margin-top:var(--space-2);font-size:var(--font-size-2);white-space:nowrap}
+#dia svg{display:block;width:100%;height:auto}
+#hint{margin:0;font-weight:500}#hint:empty{display:none}
+/* Buttons: outline by default, .play soft, .add solid */
+.btn,.listen{border:0;box-shadow:inset 0 0 0 1px var(--accent-8);background:none;color:var(--accent-11);border-radius:var(--radius-4);min-height:40px;min-width:40px;padding:0 var(--space-3);font-size:var(--font-size-2);font-weight:500}
+.btn:hover,.listen:hover{background:var(--accent-2)}
+.pos .btn{padding:0;font-size:var(--font-size-4)}
+.listen{background:var(--color-background);display:inline-flex;align-items:center;gap:var(--space-2);text-align:left;padding-block:var(--space-1)}
+.listen svg,.play svg{width:12px;height:12px;fill:currentColor;flex:none}
+.btn.play{background:var(--accent-3);box-shadow:none;display:flex;align-items:center;gap:var(--space-2)}.btn.play:hover{background:var(--accent-4)}
+.btn.add{background:var(--coral);box-shadow:none;color:var(--coral-contrast);font-weight:700;white-space:nowrap}.btn.add:hover{background:var(--coral-hover)}
+.opts{display:grid;gap:var(--space-3)}
+.opts>div,.opts>label{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-3);justify-content:space-between}
+.opts>[hidden]{display:none}
+input[type=range]{accent-color:var(--accent-9);width:100%;height:32px;margin:0}
+/* Strumming editor */
+.opts>#strumbox{display:grid;gap:var(--space-3);border:1px solid var(--gray-6);border-radius:var(--radius-5);padding:var(--space-3)}
+.opts>#strumbox[hidden]{display:none}
+#strumbox p{margin:0;font-size:var(--font-size-2);line-height:var(--line-height-2);color:var(--gray-11)}
+.sh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2)}
+.pick{display:flex;gap:var(--space-1)}.pick .btn{padding:0;font-size:var(--font-size-4)}.pick select{width:200px}
+.slots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:var(--space-1)}
+.slot{border:0;border-radius:var(--radius-4);background:var(--gray-3);color:var(--gray-11);height:64px;padding:var(--space-2) 0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-size:13px;line-height:1}
+.slot svg{width:20px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.slot.hit{background:var(--accent-4);color:var(--accent-12)}
+.slot.now{background:var(--coral);color:var(--coral-contrast)}
+/* Does the progression fit? Each link between two chords is drawn by how expected it is */
+.lk{flex:none;width:20px;height:20px;fill:none;stroke-width:2.500;stroke-linecap:round;stroke-linejoin:round}.lk.ok{stroke:#0b7a70}.lk.col{stroke:#946800;stroke-dasharray:1 5}.lk.odd{stroke:var(--coral-graphic)}
+.vd{border:0;border-radius:var(--radius-4);min-height:40px;padding:0 var(--space-3);display:flex;align-items:center;gap:var(--space-2);font-weight:700;font-size:var(--font-size-2);margin-right:auto;text-align:left}.vd u{font-weight:500;text-underline-offset:3px}
+.vd.ok{background:#e0f3ef;color:#0a5c54}.vd.col{background:#fff3cf;color:#6b4a00}.vd.odd{background:#ffe6e2;color:#8c2415}
+.vnote{margin:0 auto 0 0;color:var(--gray-11);font-size:var(--font-size-2)}
+.links{list-style:none;margin:0 0 var(--space-3);padding:0}.links li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:0 var(--space-3);padding:var(--space-3) 0;border-top:1px solid var(--gray-6)}.links .lk{margin-top:2px}.links span{grid-column:2;color:var(--gray-11)}
+/* Chord sheet of the last step */
+#sheet{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--space-3) var(--space-2)}#sheet li{display:flex;align-items:center;gap:var(--space-2)}
+#sheet .chip{height:auto;width:132px;padding:var(--space-3) var(--space-2);font-size:var(--font-size-5);text-align:center}#sheet .chip svg{display:block;width:104px;height:auto;margin:var(--space-2) auto 0;background:var(--color-background);border-radius:var(--radius-3)}#sheet.piano .chip{width:176px}#sheet.piano .chip svg{width:158px}
+/* Cards */
+.ideas div{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:var(--space-3)}
+.ideas button,.level button{border:1px solid var(--gray-6);background:var(--color-panel-solid);border-radius:var(--radius-4);padding:var(--space-3);text-align:left}
+.ideas button:hover{border-color:var(--gray-8)}.ideas [aria-pressed=true]{background:var(--accent-4);border-color:var(--accent-9);box-shadow:inset 0 0 0 1px var(--accent-9)}.ideas button[aria-pressed=true] span{color:var(--accent-12)}
+.ideas button b{display:block;word-spacing:.35em}.ideas button span{color:var(--gray-11);font-size:var(--font-size-2)}
+/* Steps: one column, one thing at a time */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.steps li{position:relative}.steps li+li::before{content:"";position:absolute;top:23px;right:calc(50% + 24px);width:calc(100% - 48px);height:2px;background:var(--gray-6)}.steps li.past+li::before{background:var(--accent-9)}
+.steps button{border:0;background:none;width:100%;min-height:56px;padding:4px 0 0;display:flex;flex-direction:column;align-items:center;gap:var(--space-1);font-size:var(--font-size-2);line-height:var(--line-height-2);color:var(--gray-11)}
+.steps i{font-style:normal;font-weight:700;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--gray-8);background:var(--color-background)}.steps .ic{width:20px;height:20px}.steps u{text-decoration:none}
+.steps .past i{border-color:var(--accent-9);color:var(--accent-9)}.steps [aria-current] i{background:var(--accent-9);border-color:var(--accent-9);color:var(--accent-contrast)}.steps [aria-current]{color:var(--accent-12);font-weight:700}
+.head h2{font-size:var(--font-size-7);line-height:var(--line-height-7);outline:none}.head p{margin:var(--space-1) 0 0;color:var(--gray-11);max-width:62ch}
+.sub{font-size:var(--font-size-5);line-height:var(--line-height-5);font-weight:700;margin:0 0 calc(-1*var(--space-3))}
+.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.head h2,.sub,.learn h2,.bh h2{display:flex;align-items:center;gap:var(--space-2)}.head h2 .ic{width:28px;height:28px}.head .ic,.sub .ic,.learn .ic,.bh .ic{color:var(--accent-9)}
+.head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-3)}.head>div{flex:1 1 320px}
+/* nothing floats over the page: the song panel and Back / Next are part of it */
+.nav{display:flex;justify-content:space-between;gap:var(--space-3);border-top:1px solid var(--gray-6);padding-top:var(--space-4)}.nav .btn{min-height:44px;padding:0 var(--space-4);font-size:var(--font-size-3)}.nav .ico{padding-left:var(--space-3)}
+.head>#headplay{flex:none}#headplay .btn{min-height:44px;padding:0 var(--space-5);font-size:var(--font-size-3)}
+.tellme{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2) var(--space-3)}
+[hidden]{display:none!important}
+.base{display:grid;gap:var(--space-5);border:1px solid var(--accent-6);background:var(--accent-2);border-radius:var(--radius-6);padding:var(--space-5)}
+.sum{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);border:1px solid var(--accent-6);background:var(--accent-2);border-radius:var(--radius-5);padding:var(--space-2) var(--space-3) var(--space-2) var(--space-4)}
+.sum p{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--space-3)}
+.sum b{font-size:var(--font-size-7);line-height:var(--line-height-7);letter-spacing:-.0075em;color:var(--accent-11)}.sum span{color:var(--gray-11)}.sum .btn{background:var(--color-background);flex:none}
+.bh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 var(--space-4)}
+#basename{margin:0;font-size:var(--font-size-8);line-height:var(--line-height-8);font-weight:700;letter-spacing:-.01em;color:var(--accent-11)}
+h3{font-size:var(--font-size-3);line-height:var(--line-height-3);font-weight:500;margin:0 0 var(--space-2)}
+.keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--space-2)}
+.pair,.lev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2)}.lev{grid-template-columns:repeat(3,minmax(0,1fr))}
+.base .f button{border:1px solid var(--gray-7);background:var(--color-panel-solid);border-radius:var(--radius-4);min-height:var(--space-8)}
+.base .f button:hover{border-color:var(--accent-8)}
+.keys button{padding:0;font-size:var(--font-size-5);font-weight:700}
+.pair button,.lev button{padding:var(--space-3);text-align:left;display:flex;flex-direction:column}
+.pair b{font-size:var(--font-size-5);line-height:var(--line-height-5)}
+.base .f button span{font-size:var(--font-size-2);line-height:var(--line-height-2);color:var(--gray-11)}
+.base .keys.keys [aria-pressed=true],.base .pair.pair [aria-pressed=true]{background:var(--accent-9);border-color:var(--accent-9);color:var(--accent-contrast)}
+.base .f.f .pair [aria-pressed=true] span{color:inherit}
+.base .lev.lev [aria-pressed=true]{background:var(--accent-4);border-color:var(--accent-9);box-shadow:inset 0 0 0 1px var(--accent-9);color:var(--accent-12)}
+.base .f.f .lev [aria-pressed=true] span{color:inherit}
+.btn#start{min-height:var(--space-8);font-size:var(--font-size-3)}
+#basenote{margin:0;font-size:var(--font-size-2);color:var(--accent-12)}
+/* Dialog: every explanation opens in one */
+dialog{width:min(100% - 32px,560px);max-width:none;max-height:min(100dvh - 48px,860px);margin:auto;padding:0;border:0;border-radius:var(--radius-6);background:var(--color-panel-solid);color:inherit;box-shadow:var(--shadow-4);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}dialog.wide{width:min(100% - 32px,960px)}
+dialog::backdrop{background:rgba(0,0,0,.4)}html:has(dialog[open]){overflow:hidden}
+.mh{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding:var(--space-3) var(--space-3) var(--space-3) var(--space-5);border-bottom:1px solid var(--gray-6)}
+.x{border:0;background:none;width:40px;height:40px;border-radius:var(--radius-4);display:grid;place-items:center;flex:none;color:var(--gray-11)}.x:hover{background:var(--gray-a3)}.x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.mb{overflow-y:auto;overscroll-behavior:contain;padding:var(--space-4) var(--space-5) var(--space-5)}.mb>p{margin:0 0 var(--space-3);max-width:66ch}.mb>.oi:first-child{margin-top:0}#infob p{margin:0 0 var(--space-3)}
+.mf{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);border-top:1px solid var(--gray-6);padding:var(--space-3) var(--space-5)}.mf p{margin:0;font-size:var(--font-size-2);line-height:var(--line-height-2);color:var(--gray-11);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mf .btn{flex:none}
+.more{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-4);padding-top:var(--space-3);border-top:1px solid var(--gray-6)}
+.learn div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3);margin-top:var(--space-3)}
+.learn button{border:1px solid var(--gray-6);background:var(--color-panel-solid);border-radius:var(--radius-4);padding:var(--space-3);text-align:left;display:flex;flex-direction:column}.learn button:hover{border-color:var(--gray-8)}.learn button span{color:var(--gray-11);font-size:var(--font-size-2);line-height:var(--line-height-2)}
+/* Why these chords */
+.lead{margin:var(--space-1) 0 var(--space-3);color:var(--gray-11)}#whyc .oc h3{margin:0}#whyc .listen{margin-top:var(--space-3)}
+#ruler svg{max-width:620px;margin-top:var(--space-2)}#ring svg{max-width:300px;margin-top:var(--space-3)}
+.bn circle{fill:var(--gray-3);stroke:var(--gray-7)}.bn text{fill:var(--gray-11);font-weight:500}
+.bn.take circle{fill:var(--accent-5);stroke:var(--accent-9)}.bn.take text{fill:var(--accent-12);font-weight:700}
+.bn.root circle{fill:var(--accent-9)}.bn.root text{fill:var(--accent-contrast)}
+.bn:focus-visible circle{stroke:var(--accent-8);stroke-width:4}.bn.now circle{stroke:var(--coral-graphic);stroke-width:5}
+#formula{display:flex;align-items:center;justify-content:center;gap:var(--space-2);margin:var(--space-4) 0 var(--space-6);font-size:var(--font-size-6);font-weight:700}
+#formula span{flex:1;max-width:110px;border-top:2px solid var(--accent-8);font-size:var(--font-size-2);font-weight:500;text-align:center;color:var(--accent-11);padding-top:var(--space-1);transform:translateY(50%)}
+#recipes{display:grid;gap:var(--space-1)}#recipes div{display:flex;justify-content:space-between;gap:var(--space-3);padding:var(--space-2) var(--space-3);border-radius:var(--radius-4);color:var(--gray-11)}
+#recipes .on{background:var(--accent-4);color:var(--accent-12);font-weight:700}
+.oi.res{display:block}.oi.res p{margin:0}#seven7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--space-1);margin:var(--space-3) 0}
+#seven7 button{border:1px solid var(--accent-7);background:var(--color-panel-solid);color:var(--accent-12);border-radius:var(--radius-4);min-height:52px;padding:0;font-weight:700;line-height:1.2}
+#seven7 small{display:block;font-size:var(--font-size-1);font-weight:400}#seven7 [aria-pressed=true]{background:var(--accent-9);border-color:var(--accent-9);color:var(--accent-contrast)}
+#dist{color:var(--gray-11);font-size:var(--font-size-2)}
+/* Solar system and circle of fifths: an illustration with its own planet colours */
+.og{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4);margin-top:var(--space-3)}
+.oc{border:1px solid var(--gray-6);border-radius:var(--radius-5);padding:var(--space-4)}.oc p{margin:var(--space-2) 0 0;max-width:62ch}.oc h3{margin:var(--space-3) 0 0;font-weight:700}
+.oc>div>svg{display:block;width:100%;max-width:440px;height:auto;margin:auto}#ot1{margin-top:var(--space-3)}
+.oc [role=button]{cursor:pointer;outline-offset:0}.oc [role=button]:focus{outline:none}
+.pl .halo{fill:none;stroke:none;stroke-width:3}.pl.on .halo,.pl.now .halo,.pl:focus-visible .halo{stroke:var(--accent-9)}.pl.now .halo{stroke:var(--coral-graphic);stroke-width:4}
+.wd path{stroke:var(--color-background);stroke-width:2;fill:var(--gray-3)}.wd text{fill:var(--gray-11)}
+.wd.in path{fill:var(--accent-5)}.wd.in text{fill:var(--accent-12);font-weight:700}
+.wd.home path{fill:#f9c23c}.wd.home text{fill:var(--gray-12)}
+.wd.on path,.wd.now path,.wd:focus-visible path{stroke:var(--accent-9);stroke-width:3}.wd.now path{stroke:var(--coral-graphic);stroke-width:4}
+.oi{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2) var(--space-4);margin-top:var(--space-3);background:var(--accent-3);color:var(--accent-12);border-radius:var(--radius-5);padding:var(--space-3) var(--space-4)}.oi p{margin:0;flex:1 1 260px}
+.dic details{border-top:1px solid var(--gray-6)}.dic details:last-child{border-bottom:1px solid var(--gray-6)}
+.dic summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:500;list-style:none}
+.dic summary::-webkit-details-marker{display:none}
+.dic summary::after{content:"";margin:0 var(--space-2) 0 auto;width:8px;height:8px;border:solid var(--gray-11);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}.dic [open] summary::after{transform:rotate(225deg)}
+.dic p{margin:0 0 var(--space-3);max-width:66ch}.dic .listen{margin-bottom:var(--space-4)}
+.dock{border:1px solid var(--accent-6);background:var(--accent-2);border-radius:var(--radius-5);padding:var(--space-3)}.dock .btn:not(.play,.add,.go){background:var(--color-background)}.bar:empty,.song:empty{display:none}
+.bar,.top{display:flex;gap:var(--space-2);align-items:center}.top:not(:empty){margin-bottom:var(--space-1)}.bar{margin-top:var(--space-2)}
+.btn.go{background:var(--coral);box-shadow:none;color:var(--coral-contrast);font-weight:700;margin-left:auto}.btn.go:hover{background:var(--coral-hover)}
+.dock .btn.add{background:var(--accent-9);color:var(--accent-contrast)}.dock .btn.add:hover{background:var(--accent-10)}
+.ico{display:flex;align-items:center;justify-content:center;gap:var(--space-2)}.ico svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#tip{margin:var(--space-2) 0 0;font-size:var(--font-size-2);line-height:var(--line-height-2);color:var(--gray-11)}#tip:empty{display:none}
+.song{display:flex;gap:var(--space-2);overflow-x:auto;padding:var(--space-1);margin:0;align-items:center;list-style:none}
+.song li{flex:none;display:flex;align-items:center;gap:var(--space-2)}.song li.empty{flex:1}
+.chip{border:1px solid var(--gray-8);background:var(--color-background);border-radius:var(--radius-4);height:60px;padding:0 var(--space-3);font-weight:700;font-size:var(--font-size-4);line-height:var(--line-height-3)}
+.chip span{display:block;font-size:13px;line-height:var(--line-height-1);font-weight:400}
+.chip.z-dom{border-style:dashed;border-color:var(--gray-9)}.chip.z-main{background:var(--accent-4);border-color:var(--accent-7);color:var(--accent-12)}
+.chip.sel{outline:2px solid var(--accent-9);outline-offset:1px}
+.chip.now{background:var(--coral);border-color:var(--coral);color:var(--coral-contrast)}
+.empty{color:var(--gray-11)}
+@media(max-width:820px){
+main{gap:var(--space-4)}
+.learn div{grid-template-columns:minmax(0,1fr);gap:var(--space-2)}.og{grid-template-columns:minmax(0,1fr)}.zh span{display:none}.zh em{margin-left:auto}
+}
+@media(max-width:560px){
+dialog,dialog.wide{width:100%;margin:auto 0 0;max-height:calc(100dvh - 24px);border-radius:var(--radius-6) var(--radius-6) 0 0}.mh{padding-left:var(--space-4)}.mb{padding:var(--space-3) var(--space-4) var(--space-5)}.mf{padding:var(--space-3) var(--space-4) max(var(--space-3),env(safe-area-inset-bottom))}.mb .oc{padding:var(--space-3)}
+header{margin-bottom:var(--space-3)}header .wrap{gap:var(--space-2)}
+.zone{padding:var(--space-1) var(--space-2) var(--space-2)}
+.row{gap:var(--space-1)}.arrows{padding:0 var(--space-2);height:20px}.arrows svg{height:20px}
+.tile{height:72px;padding:var(--space-2) 0}.tile strong{font-size:var(--font-size-5)}.lat .tile strong{font-size:15px}
+.easy .tile{height:80px}.easy .tile strong{font-size:var(--font-size-6)}.easy.lat .tile strong{font-size:var(--font-size-4)}
+#seven7 button{font-size:13px}header h1{font-size:var(--font-size-4)}#inst{order:3;width:100%}#inst button{flex:1}header select{padding:0 22px 0 var(--space-2);background-position:right 6px center;font-size:13px}
+.base{margin-top:0;gap:var(--space-4);padding:var(--space-4);border-radius:var(--radius-5)}.sum b{font-size:var(--font-size-6)}
+.bh h2{font-size:var(--font-size-3)}#basename{font-size:var(--font-size-7);line-height:var(--line-height-7)}.bh{flex-wrap:nowrap;align-items:center}
+h3{font-size:var(--font-size-2);line-height:var(--line-height-2);margin-bottom:var(--space-1)}
+.keys{grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--space-1)}.keys button{min-height:44px;font-size:var(--font-size-4)}
+.pair button{padding:var(--space-2) var(--space-3)}.lev{grid-template-columns:minmax(0,1fr);gap:var(--space-1)}.lev button{padding:var(--space-2) var(--space-3)}
+.add span,.ico span,.vd u{display:none}.vd::after{content:'?';width:18px;height:18px;border-radius:50%;border:1.5px solid;font-size:12px;line-height:15px;text-align:center;flex:none}.dock .ico{padding:0}#headplay{width:100%}#headplay .btn{width:100%;justify-content:center}.bar .add{flex:1;padding:0 var(--space-1)}.steps button{font-size:13px}.head h2{font-size:var(--font-size-6);line-height:var(--line-height-6)}
+#sheet .chip{width:calc(50vw - 49px)}#sheet.piano .chip{width:calc(100vw - 60px)}#sheet.piano .chip svg{width:200px}#sheet .chip svg{max-width:100%}
+.card{grid-template-columns:minmax(0,1fr) 128px;padding:var(--space-3)}.name{font-size:var(--font-size-7);line-height:var(--line-height-7)}
+}
+@media(max-width:374px){.editing .play{display:none}.steps u,.logo{display:none}.pos{gap:var(--space-1);font-size:13px}.card{grid-template-columns:minmax(0,1fr) 116px}.pick select{width:170px}.vd{padding:0 var(--space-2);line-height:var(--line-height-1)}.vd .lk{display:none}.tile i{font-size:12px}.bar .add{font-size:13px;padding:0}.bar .play:not(.go){padding:0 var(--space-2)}.bar .play:not(.go) span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="wrap">
+<h1><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#1f2d5c"/><g transform="translate(17 6)"><rect x="296" y="78" width="32" height="240" rx="8" fill="#fff"/><circle cx="224" cy="318" r="104" fill="#fff"/><path d="M80 376C150 400 330 340 392 256" fill="none" stroke="#1f2d5c" stroke-width="54"/><path d="M76 380C150 402 336 340 402 248" fill="none" stroke="#ff7a6b" stroke-width="26" stroke-linecap="round"/></g></svg>ChordLinks</h1>
+<div class="seg" id="inst" role="group" aria-label="Instrument"><button data-v="guitar">Guitarra</button><button data-v="uke">Ukelele</button><button data-v="piano">Piano</button></div>
+<select id="lat" aria-label="Nom de les notes"><option value="0">C D E</option><option value="1">Do Re Mi</option></select>
+<select id="ui" aria-label="Idioma"><option value="ca" lang="ca">CA</option><option value="es" lang="es">ES</option><option value="en" lang="en">EN</option></select>
+</div></header>
+<main class="wrap">
+<nav aria-label="Passos"><ol class="steps" id="steps"></ol></nav>
+<section class="sum" id="sum" data-s="2 3 4 5" aria-label="La base de la cançó"><p><b id="sumname"></b><span id="sumlevel"></span></p><button class="btn" id="modify">Modifica</button></section>
+<div class="head" data-s="2 3 4 5"><div><h2 id="stept" tabindex="-1"></h2><p id="stepl"></p></div><button data-s="2" class="listen" id="playmain"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1l12 7-12 7z"/></svg><span>Escolta'ls tots seguits</span></button><div id="headplay" data-s="5"></div></div>
+<section class="base" id="base" aria-labelledby="basename">
+<div class="bh"><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>La base de la cançó</span></h2><p id="basename"></p></div>
+<div class="f"><h3>Nota principal</h3><div class="keys" id="key" role="group" aria-label="Nota principal"></div></div>
+<div class="f"><h3>Major o menor</h3><div class="pair" id="mode" role="group" aria-label="Major o menor"><button data-v="M"><b>Major</b><span>Sona obert i alegre</span></button><button data-v="m"><b>Menor</b><span>Sona íntim i fosc</span></button></div></div>
+<div class="f"><h3>El teu nivell</h3><div class="lev" id="level" role="group" aria-label="El teu nivell"><button data-v="1"><b>Principiant</b><span>Els acords bàsics, sense tecnicismes</span></button><button data-v="2"><b>Intermedi</b><span>El mapa sencer, amb explicacions curtes</span></button><button data-v="3"><b>Avançat</b><span>El mapa sencer, amb la teoria</span></button></div></div>
+<button class="btn add" id="start"></button>
+<p id="basenote" role="status" hidden>Els acords que ja tenies a la cançó es queden igual.</p>
+</section>
+<ol id="sheet" data-s="5"></ol>
+<section class="ideas" data-s="3"><div id="ideas"></div></section>
+<h3 class="sub" id="maph"></h3>
+<section class="dock" id="dock" aria-label="La teva cançó"><div class="top" id="top"></div><p id="tip" role="status"></p><ol class="song" id="song" data-s="3 4"></ol><div class="bar" id="bar"></div></section>
+<div id="mapbox"><div id="map"></div></div>
+<section class="detail" id="detail" aria-live="polite">
+<div class="card" id="card"><div><p class="name" id="name"></p><p class="notes" id="notes"></p><p id="dist"></p>
+<div class="pos"><button class="btn" id="vprev" aria-label="Posició anterior">‹</button><span id="vlabel"></span><button class="btn" id="vnext" aria-label="Posició següent">›</button></div></div>
+<div id="dia"></div></div>
+<div class="tellme"><p id="hint"></p><div class="act"><button class="listen" id="whyb"><span></span></button></div></div>
+<div class="opts"><div id="sevrow"><span>Tipus d'acord</span><div class="seg" id="sev" role="group" aria-label="Tipus d'acord"><button data-v="0">Simple</button><button data-v="1">Amb 7a</button></div></div>
+</div></section>
+<section class="opts" data-s="4">
+<div><span>Com sona</span><div class="seg" id="pat" role="group" aria-label="Ritme"><button data-v="hit">Un cop</button><button data-v="strum">Ritme</button><button data-v="arp">Arpegi</button></div></div>
+<div id="strumbox"><div class="sh"><b>El teu ritme</b><div class="pick"><button class="btn" id="pprev" aria-label="Patró anterior">‹</button><select id="preset" aria-label="Patrons fets"></select><button class="btn" id="pnext" aria-label="Patró següent">›</button></div></div>
+<div class="slots" id="slots" role="group" aria-label="Patró de rasgueig d'un compàs"></div>
+<p>Toca una casella per canviar-la: avall, amunt, cop apagat o silenci. La mà baixa i puja sempre igual, encara que no toquis les cordes.</p>
+<div class="sh"><div class="sh"><span>Caselles</span><div class="seg" id="grid" role="group" aria-label="Caselles"><button data-v="8">8</button><button data-v="16">16</button></div></div><button class="btn" id="wipe">Buida</button></div></div>
+<label for="bpm"><span>Velocitat</span><span id="bpmv"></span><input type="range" id="bpm" min="50" max="180"></label>
+</div></section>
+<section class="learn" data-s="2"><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg><span>Aprèn mentre compons</span></h2><div><button data-open="whyc"><b>Per què aquests acords?</b><span>Com surten de l'escala, en tres passos</span></button><button data-open="orb"><b>El sistema solar dels acords</b><span>Quins són a prop de casa i quins són lluny</span></button><button data-open="dicm"><b>Diccionari</b><span>Què vol dir cada paraula, amb exemples per escoltar</span></button></div></section>
+<dialog class="wide" id="whyc" aria-labelledby="t1"><div class="mh"><h2 id="t1">Per què aquests acords?</h2><button class="x" data-close aria-label="Tanca"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><div class="mb"><p class="lead">Els acords principals no són una llista per memoritzar: surten sols de l'escala. Mira com es fan en tres passos.</p>
+<div class="oc"><h3>1. Tria set notes</h3><p id="w1"></p><div id="ruler"></div><p id="w1b"></p><button class="listen" id="playscale"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1l12 7-12 7z"/></svg><span>Escolta l'escala</span></button></div>
+<div class="og"><div class="oc"><h3>2. Agafa'n una sí i una no</h3><p>Comença per qualsevol nota de l'escala, salta la següent, agafa'n una, salta'n una altra i agafa'n una més. Ja tens un acord. Toca una nota del cercle per començar des d'allà.</p><div id="ring"></div></div>
+<div class="oc"><h3>3. Compta la distància</h3><p>La distància entre les tres notes decideix com sona l'acord. No ho tries tu: ho decideix l'escala.</p><div id="formula"></div><div id="recipes"></div><button class="listen" id="playbuild"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1l12 7-12 7z"/></svg><span id="pbt"></span></button><p id="w3"></p></div></div>
+<div class="oi res"><p id="w4"></p><div id="seven7"></div><p id="w5"></p></div></div><div class="mf" data-s="3 4 5"><p class="msong" role="status"></p><button class="btn add madd"></button></div></dialog>
+<dialog class="wide" id="orb" aria-labelledby="t2"><div class="mh"><h2 id="t2">El sistema solar dels acords</h2><button class="x" data-close aria-label="Tanca"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><div class="mb">
+<div class="oi"><p id="oinfo" role="status"></p><button class="listen" id="seven"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1l12 7-12 7z"/></svg><span>Escolta els set acords</span></button></div>
+<div class="og"><div class="oc"><div id="solar"></div><p id="ot1"></p><p id="ot2"></p></div>
+<div class="oc"><div id="wheel"></div><h3>La galàxia: el cercle de quintes</h3><p id="ot3"></p><p id="ot4"></p></div></div></div><div class="mf" data-s="3 4 5"><p class="msong" role="status"></p><button class="btn add madd"></button></div></dialog>
+<dialog class="dic" id="dicm" aria-labelledby="t3"><div class="mh"><h2 id="t3">Diccionari</h2><button class="x" data-close aria-label="Tanca"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><div class="mb"><div id="dic"></div></div></dialog>
+<dialog id="info" aria-labelledby="infot"><div class="mh"><h2 id="infot"></h2><button class="x" data-close aria-label="Tanca"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><div class="mb"><div id="infob"></div></div></dialog>
+<nav class="nav" id="nav" data-s="2 3 4 5" aria-label="Enrere i següent"></nav>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),mod=(a,n)=>((a%n)+n)%n;
+/* ---------- languages: Catalan is the source text, TR holds [Spanish, English] ---------- */
+const TR={
+"Havanera i rumba":["Habanera y rumba","Habanera and rumba"],
+"Havanera":["Habanera","Habanera"],
+"Havanera amb síncopa":["Habanera con síncopa","Syncopated habanera"],
+"Havanera ràpida":["Habanera rápida","Fast habanera"],
+"Rumba lenta":["Rumba lenta","Slow rumba"],
+"Rumba senzilla":["Rumba sencilla","Simple rumba"],
+"Rumba completa":["Rumba completa","Full rumba"],
+"Fàcils":["Fáciles","Easy"],
+"Dos cops per compàs":["Dos golpes por compás","Two hits per bar"],
+"Primer amunt":["Primer rasgueo arriba","First upstroke"],
+"Pop i rock":["Pop y rock","Pop and rock"],
+"Balada pop":["Balada pop","Pop ballad"],
+"Pop amb síncopa":["Pop con síncopa","Syncopated pop"],
+"Rock animat":["Rock animado","Upbeat rock"],
+"Rock tot avall":["Rock todo abajo","All-down rock"],
+"Final amb empenta":["Final con empuje","Pushing to the end"],
+"Folk i country":["Folk y country","Folk and country"],
+"Folk tranquil":["Folk tranquilo","Easy folk"],
+"Foc de camp":["Fuego de campamento","Campfire"],
+"Balada folk":["Balada folk","Folk ballad"],
+"Country":["Country","Country"],
+"Amb cops apagats":["Con golpes apagados","With muted hits"],
+"Cop apagat senzill":["Golpe apagado sencillo","Simple muted hit"],
+"Pop amb cop apagat":["Pop con golpe apagado","Pop with muted hit"],
+"Seguit amb cop apagat":["Seguido con golpe apagado","Non-stop with muted hit"],
+"Reggae i llatí":["Reggae y latino","Reggae and Latin"],
+"Reggae":["Reggae","Reggae"],
+"Llatí 3-3-2":["Latino 3-3-2","Latin 3-3-2"],
+"Llatí amb cop apagat":["Latino con golpe apagado","Latin with muted hit"],
+"Ràpids, amb 16 caselles":["Rápidos, con 16 casillas","Fast, with 16 boxes"],
+"Balada lenta":["Balada lenta","Slow ballad"],
+"Galop":["Galope","Gallop"],
+"Pop ràpid":["Pop rápido","Fast pop"],
+"Pop amb ritme":["Pop con ritmo","Groovy pop"],
+"Llatí ràpid":["Latino rápido","Fast Latin"],
+"Reggae doble":["Reggae doble","Double reggae"],
+"Funk":["Funk","Funk"],
+"Seguit ràpid":["Seguido rápido","Fast non-stop"],
+"Caselles":["Casillas","Boxes"],
+"Semicorxera {0}: {1}":["Semicorchea {0}: {1}","Sixteenth {0}: {1}"],
+"Patró anterior":["Patrón anterior","Previous pattern"],
+"Patró següent":["Patrón siguiente","Next pattern"],
+"Toca una casella per canviar-la: avall, amunt, cop apagat o silenci. La mà baixa i puja sempre igual, encara que no toquis les cordes.":["Toca una casilla para cambiarla: abajo, arriba, golpe apagado o silencio. La mano baja y sube siempre igual, aunque no toques las cuerdas.","Tap a box to change it: down, up, muted hit or rest. Your hand keeps moving down and up, even when it misses the strings."],
+"Enrere i següent":["Atrás y siguiente","Back and next"],
+"Passos":["Pasos","Steps"],
+"Base":["Base","Base"],
+"Acords":["Acordes","Chords"],
+"Idea":["Idea","Idea"],
+"Cançó":["Canción","Song"],
+"Escolta els acords principals":["Escucha los acordes principales","Listen to the main chords"],
+"Toca'ls un per un. A sota veuràs com es fa cadascun i quin paper té.":["Tócalos uno por uno. Debajo verás cómo se hace cada uno y qué papel tiene.","Tap them one by one. Below you will see how to play each one and what it does."],
+"Tria una idea d'acords":["Elige una idea de acordes","Choose a chord idea"],
+"Comença amb una d'aquestes rodes i canvia-la al teu gust, o fes-ne una de zero amb el mapa.":["Empieza con una de estas ruedas y cámbiala a tu gusto, o haz una desde cero con el mapa.","Start with one of these progressions and change it as you like, or build your own from the map."],
+"Tria el ritme":["Elige el ritmo","Choose the rhythm"],
+"Prem «Toca» i ves provant ritmes mentre sona la teva roda.":["Pulsa «Tocar» y ve probando ritmos mientras suena tu rueda.","Press “Play” and try rhythms while your progression sounds."],
+"Escolta i retoca la cançó":["Escucha y retoca la canción","Listen and polish your song"],
+"Toca un acord per canviar-lo, moure'l, allargar-lo o treure'l.":["Toca un acorde para cambiarlo, moverlo, alargarlo o quitarlo.","Tap a chord to change it, move it, make it longer or remove it."],
+"Escolta'ls tots seguits":["Escúchalos todos seguidos","Listen to them all in a row"],
+"Canvia-la o fes-la de zero":["Cámbiala o hazla desde cero","Change it or build your own"],
+"Canvia {0} per un altre acord":["Cambia {0} por otro acorde","Swap {0} for another chord"],
+"Enrere":["Atrás","Back"],
+"Següent":["Siguiente","Next"],
+"Encara és buida. Tria una idea, o toca un acord del mapa i prem «+».":["Todavía está vacía. Elige una idea, o toca un acorde del mapa y pulsa «+».","Still empty. Choose an idea, or tap a chord on the map and press “+”."],
+"Afegeix un altre acord i et diré si encaixen.":["Añade otro acorde y te diré si encajan.","Add another chord and I'll tell you if they fit."],
+"Encaixa bé":["Encaja bien","It fits"],
+"Encaixa amb color":["Encaja con color","Fits, with colour"],
+"Hi ha 1 salt rar":["Hay 1 salto raro","1 unusual move"],
+"Hi ha {0} salts rars":["Hay {0} saltos raros","{0} unusual moves"],
+"Per què?":["¿Por qué?","Why?"],
+"Com encaixa la teva roda":["Cómo encaja tu rueda","How your progression fits"],
+"Tots els acords són de la família de {0} i es poden combinar sense por.":["Todos los acordes son de la familia de {0} y se pueden combinar sin miedo.","All the chords belong to the family of {0}, so they combine safely."],
+"Hi ha acords de fora de la família de {0}, però entren i surten bé. Per això hi donen color.":["Hay acordes de fuera de la familia de {0}, pero entran y salen bien. Por eso le dan color.","Some chords come from outside the family of {0}, but they come and go smoothly. That is why they add colour."],
+"Algun canvi no és el que l'oïda espera en {0}. Rar no vol dir malament: si t'agrada com sona, deixa'l.":["Algún cambio no es el que el oído espera en {0}. Raro no quiere decir mal: si te gusta cómo suena, déjalo.","Some moves are not what the ear expects in {0}. Unusual does not mean wrong: if you like how it sounds, keep it."],
+"{0} i {1} són de la mateixa família.":["{0} y {1} son de la misma familia.","{0} and {1} belong to the same family."],
+"L'acord es repeteix.":["El acorde se repite.","The chord repeats."],
+"{0} ve de fora i hi posa color.":["{0} viene de fuera y pone color.","{0} comes from outside and adds colour."],
+"{0} crea tensió i {1} la resol.":["{0} crea tensión y {1} la resuelve.","{0} builds tension and {1} resolves it."],
+"{0} ve de fora, i {1} torna a la família.":["{0} viene de fuera, y {1} vuelve a la familia.","{0} comes from outside, and {1} returns to the family."],
+"Tots dos venen de fora, però encadenen bé.":["Los dos vienen de fuera, pero encadenan bien.","Both come from outside, but they link well."],
+"Després de {0} s'espera {1}, i aquí ve {2}.":["Después de {0} se espera {1}, y aquí viene {2}.","After {0} the ear expects {1}, but here comes {2}."],
+"A {0} s'hi sol arribar des de {1}, i aquí ve de {2}.":["A {0} se suele llegar desde {1}, y aquí viene de {2}.","{0} is usually reached from {1}, but here it comes from {2}."],
+"{0} no surt al mapa de {1}: sona com si canviessis de tonalitat.":["{0} no sale en el mapa de {1}: suena como si cambiaras de tonalidad.","{0} is not on the map of {1}: it sounds like changing key."],
+"No hi surt {0}, que és casa. La roda quedarà oberta, com sense acabar.":["No sale {0}, que es casa. La rueda quedará abierta, como sin terminar.","{0}, which is home, is missing. The progression will feel open, as if unfinished."],
+"en tornar a començar":["al volver a empezar","when it starts again"],
+"salt rar abans d'aquest acord":["salto raro antes de este acorde","unusual move before this chord"],
+"o":["o","or"],
+"Tanca":["Cerrar","Close"],
+"Aprèn mentre compons":["Aprende mientras compones","Learn while you compose"],
+"Com surten de l'escala, en tres passos":["Cómo salen de la escala, en tres pasos","How they come out of the scale, in three steps"],
+"Quins són a prop de casa i quins són lluny":["Cuáles están cerca de casa y cuáles están lejos","Which ones are close to home and which are far away"],
+"Què vol dir cada paraula, amb exemples per escoltar":["Qué significa cada palabra, con ejemplos para escuchar","What each word means, with examples to listen to"],
+"Què fa {0}?":["¿Qué hace {0}?","What does {0} do?"],
+"La teva cançó: {0}":["Tu canción: {0}","Your song: {0}"],
+"Per què aquests acords?":["¿Por qué estos acordes?","Why these chords?"],
+"Els acords principals no són una llista per memoritzar: surten sols de l'escala. Mira com es fan en tres passos.":["Los acordes principales no son una lista para memorizar: salen solos de la escala. Mira cómo se hacen en tres pasos.","The main chords are not a list to memorise: they come straight out of the scale. See how they are made in three steps."],
+"1. Tria set notes":["1. Elige siete notas","1. Choose seven notes"],
+"De les dotze notes que hi ha, una cançó en {0} en fa servir set. Són l'escala, i sempre segueixen la mateixa recepta de distàncies.":["De las doce notas que hay, una canción en {0} usa siete. Son la escala, y siempre siguen la misma receta de distancias.","Out of the twelve notes there are, a song in {0} uses seven. They are the scale, and they always follow the same recipe of distances."],
+"Un semitò (½) és la distància més petita: un trast a la guitarra i a l'ukelele, o la tecla del costat al piano. Un to (1) són dos semitons.":["Un semitono (½) es la distancia más pequeña: un traste en la guitarra y el ukelele, o la tecla de al lado en el piano. Un tono (1) son dos semitonos.","A semitone (½) is the smallest distance: one fret on guitar and ukulele, or the very next key on the piano. A tone (1) is two semitones."],
+"És l'escala menor harmònica: la setena nota està apujada un semitò perquè estiri més cap a casa.":["Es la escala menor armónica: la séptima nota está subida un semitono para que tire más hacia casa.","This is the harmonic minor scale: its seventh note is raised a semitone so that it pulls harder towards home."],
+"2. Agafa'n una sí i una no":["2. Coge una sí y una no","2. Take one, skip one"],
+"Comença per qualsevol nota de l'escala, salta la següent, agafa'n una, salta'n una altra i agafa'n una més. Ja tens un acord. Toca una nota del cercle per començar des d'allà.":["Empieza por cualquier nota de la escala, salta la siguiente, coge una, salta otra y coge una más. Ya tienes un acorde. Toca una nota del círculo para empezar desde ahí.","Start on any note of the scale, skip the next, take one, skip another and take one more. That is a chord. Tap a note on the circle to start from there."],
+"3. Compta la distància":["3. Cuenta la distancia","3. Count the distance"],
+"La distància entre les tres notes decideix com sona l'acord. No ho tries tu: ho decideix l'escala.":["La distancia entre las tres notas decide cómo suena el acorde. No lo eliges tú: lo decide la escala.","The distance between the three notes decides how the chord sounds. You do not choose it: the scale does."],
+"{0} semitons":["{0} semitonos","{0} semitones"],
+"disminuït":["disminuido","diminished"],
+"augmentat":["aumentado","augmented"],
+"Com que hi ha set notes per començar, surten set acords. Aquests són els principals de {0}:":["Como hay siete notas para empezar, salen siete acordes. Estos son los principales de {0}:","There are seven notes to start from, so you get seven chords. These are the main chords of {0}:"],
+"Per això sonen bé junts: tots estan fets de les mateixes set notes. I una melodia amb aquestes notes també hi encaixarà.":["Por eso suenan bien juntos: todos están hechos con las mismas siete notas. Y una melodía con esas notas también encajará.","That is why they sound good together: they are all made of the same seven notes. A melody using those notes will fit too."],
+"Al mapa de principiant no hi surt {0}, perquè és el més inestable.":["En el mapa de principiante no sale {0}, porque es el más inestable.","The beginner map leaves out {0}, because it is the most unstable."],
+"Al mapa de principiant hi surten només els quatre més fàcils de combinar.":["En el mapa de principiante salen solo los cuatro más fáciles de combinar.","The beginner map shows only the four that are easiest to combine."],
+"En teoria se'n diu superposar terceres: quatre semitons són una tercera major i tres són una tercera menor. Si n'hi afegeixes una altra, obtens l'acord amb sèptima.":["En teoría se llama superponer terceras: cuatro semitonos son una tercera mayor y tres son una tercera menor. Si añades otra más, obtienes el acorde con séptima.","In theory this is called stacking thirds: four semitones are a major third and three are a minor third. Add one more and you get the seventh chord."],
+"Escolta l'escala":["Escuchar la escala","Hear the scale"],
+"Escolta com es fa {0}":["Escuchar cómo se hace {0}","Hear how {0} is built"],
+"Escala de {0}: {1}":["Escala de {0}: {1}","Scale of {0}: {1}"],
+"Cercle de les set notes":["Círculo de las siete notas","Circle of the seven notes"],
+"Distàncies: {0} semitons":["Distancias: {0} semitonos","Distances: {0} semitones"],
+"El sistema solar dels acords":["El sistema solar de los acordes","The solar system of chords"],
+"«Diatònic» vol dir «de la família»: són els set acords que es fan només amb les notes de la tonalitat. Imagina't un sistema solar: {0} és el Sol, perquè tot gira al seu voltant, i els altres sis són els planetes.":["«Diatónico» quiere decir «de la familia»: son los siete acordes que se hacen solo con las notas de la tonalidad. Imagina un sistema solar: {0} es el Sol, porque todo gira a su alrededor, y los otros seis son los planetas.","“Diatonic” means “in the family”: these are the seven chords you can make using only the notes of the key. Picture a solar system: {0} is the Sun, because everything revolves around it, and the other six are the planets."],
+"Com més a prop del Sol, més notes comparteixen amb {0} i més s'hi assemblen. Els de fora sonen més lluny de casa.":["Cuanto más cerca del Sol, más notas comparten con {0} y más se le parecen. Los de fuera suenan más lejos de casa.","The closer to the Sun, the more notes they share with {0} and the more alike they sound. The outer ones sound further from home."],
+"La galàxia: el cercle de quintes":["La galaxia: el círculo de quintas","The galaxy: the circle of fifths"],
+"Cada tonalitat és un sistema solar. Al cercle, els acords del teu queden sempre junts, i els sistemes del costat són els més semblants: només els canvia una nota.":["Cada tonalidad es un sistema solar. En el círculo, los acordes del tuyo quedan siempre juntos, y los sistemas de al lado son los más parecidos: solo les cambia una nota.","Every key is a solar system. On the circle, the chords of yours always sit together, and the systems next door are the most alike: only one note changes."],
+"El patró és sempre el mateix: I, IV i V són majors, ii, iii i vi són menors, i vii és disminuït. Al cercle, cada pas a la dreta puja una quinta i cada pas a l'esquerra la baixa.":["El patrón es siempre el mismo: I, IV y V son mayores, ii, iii y vi son menores, y vii es disminuido. En el círculo, cada paso a la derecha sube una quinta y cada paso a la izquierda la baja.","The pattern is always the same: I, IV and V are major, ii, iii and vi are minor, and vii is diminished. On the circle, each step to the right goes up a fifth and each step to the left goes down one."],
+"Aquí veus la menor natural: i, iv i v són menors, ♭III, ♭VI i ♭VII són majors, i ii és disminuït. Al mapa, V és major i vii és disminuït perquè segueix l'escala menor harmònica, que apuja la sèptima nota.":["Aquí ves la menor natural: i, iv y v son menores, ♭III, ♭VI y ♭VII son mayores, y ii es disminuido. En el mapa, V es mayor y vii es disminuido porque sigue la escala menor armónica, que sube la séptima nota.","This is natural minor: i, iv and v are minor, ♭III, ♭VI and ♭VII are major, and ii is diminished. On the map, V is major and vii is diminished because it follows the harmonic minor scale, which raises the seventh note."],
+"En menor, el cinquè acord ({0}) sovint es canvia per la versió major ({1}), que estira més cap a casa. És la que trobaràs al mapa.":["En menor, el quinto acorde ({0}) a menudo se cambia por su versión mayor ({1}), que tira más hacia casa. Es la que encontrarás en el mapa.","In minor, the fifth chord ({0}) is often swapped for its major version ({1}), which pulls harder towards home. That is the one you will find on the map."],
+"2 notes iguals":["2 notas iguales","2 shared notes"],
+"1 nota igual":["1 nota igual","1 shared note"],
+"cap nota igual":["ninguna nota igual","no shared notes"],
+"Toca el Sol, un planeta o una casella del cercle per sentir-ne l'acord.":["Toca el Sol, un planeta o una casilla del círculo para oír su acorde.","Tap the Sun, a planet or a box on the circle to hear its chord."],
+"{0} és el Sol. Tot surt d'aquí i tot hi torna.":["{0} es el Sol. Todo sale de aquí y todo vuelve.","{0} is the Sun. Everything starts here and comes back here."],
+"{0} comparteix {1} notes amb {2}. És un planeta molt proper.":["{0} comparte {1} notas con {2}. Es un planeta muy cercano.","{0} shares {1} notes with {2}. It is a very close planet."],
+"{0} comparteix una nota amb {1}. És a mig camí.":["{0} comparte una nota con {1}. Está a medio camino.","{0} shares one note with {1}. It sits halfway out."],
+"{0} no comparteix cap nota amb {1}. És a l'òrbita de fora.":["{0} no comparte ninguna nota con {1}. Está en la órbita de fuera.","{0} shares no notes with {1}. It is on the outer orbit."],
+"{0} és d'un altre sistema solar: té alguna nota que no és de {1}.":["{0} es de otro sistema solar: tiene alguna nota que no es de {1}.","{0} belongs to another solar system: it has a note that is not in {1}."],
+"Escolta els set acords":["Escuchar los siete acordes","Hear the seven chords"],
+"Sistema solar de {0}":["Sistema solar de {0}","Solar system of {0}"],
+"Cercle de quintes de {0}":["Círculo de quintas de {0}","Circle of fifths for {0}"],
+"{0} és especial: és a mig camí, però és el que estira més fort cap al Sol.":["{0} es especial: está a medio camino, pero es el que tira más fuerte hacia el Sol.","{0} is special: it sits halfway out, but it pulls hardest towards the Sun."],
+"Forma part de la família de {0}: només fa servir notes de la tonalitat.":["Forma parte de la familia de {0}: solo usa notas de la tonalidad.","It belongs to the {0} family: it only uses notes of the key."],
+"Instrument":["Instrumento","Instrument"],
+"Guitarra":["Guitarra","Guitar"],
+"Ukelele":["Ukelele","Ukulele"],
+"Piano":["Piano","Piano"],
+"Idioma":["Idioma","Language"],
+"La base de la cançó":["La base de la canción","The base of your song"],
+"Modifica":["Modificar","Change"],
+"Nota principal":["Nota principal","Main note"],
+"Major o menor":["Mayor o menor","Major or minor"],
+"Major":["Mayor","Major"],
+"Menor":["Menor","Minor"],
+"major":["mayor","major"],
+"menor":["menor","minor"],
+"Sona obert i alegre":["Suena abierto y alegre","Sounds open and happy"],
+"Sona íntim i fosc":["Suena íntimo y oscuro","Sounds intimate and dark"],
+"El teu nivell":["Tu nivel","Your level"],
+"Principiant":["Principiante","Beginner"],
+"Intermedi":["Intermedio","Intermediate"],
+"Avançat":["Avanzado","Advanced"],
+"Els acords bàsics, sense tecnicismes":["Los acordes básicos, sin tecnicismos","The basic chords, no jargon"],
+"El mapa sencer, amb explicacions curtes":["El mapa entero, con explicaciones cortas","The full map, with short explanations"],
+"El mapa sencer, amb la teoria":["El mapa entero, con la teoría","The full map, with the theory"],
+"Els acords que ja tenies a la cançó es queden igual.":["Los acordes que ya tenías en la canción se quedan igual.","The chords already in your song stay the same."],
+"Posició anterior":["Posición anterior","Previous position"],
+"Posició següent":["Posición siguiente","Next position"],
+"Tipus d'acord":["Tipo de acorde","Chord type"],
+"Simple":["Simple","Simple"],
+"Amb 7a":["Con 7.ª","With 7th"],
+"Com sona":["Cómo suena","How it sounds"],
+"Un cop":["Un golpe","One hit"],
+"Ritme":["Ritmo","Rhythm"],
+"Arpegi":["Arpegio","Arpeggio"],
+"El teu ritme":["Tu ritmo","Your rhythm"],
+"Patrons fets":["Patrones hechos","Ready-made patterns"],
+"Patró de rasgueig d'un compàs":["Patrón de rasgueo de un compás","One-bar strumming pattern"],
+"Buida":["Vaciar","Clear"],
+"Nom de les notes":["Nombre de las notas","Note names"],
+"Velocitat":["Velocidad","Tempo"],
+"Diccionari":["Diccionario","Dictionary"],
+"La teva cançó":["Tu canción","Your song"],
+"Acords principals":["Acordes principales","Main chords"],
+"Comença aquí i barreja'ls":["Empieza aquí y mézclalos","Start here and mix them"],
+"Són els acords que surten de les notes de la tonalitat. Com que comparteixen notes, sonen bé en qualsevol ordre.":["Son los acordes que salen de las notas de la tonalidad. Como comparten notas, suenan bien en cualquier orden.","These are the chords built from the notes of the key. Because they share notes, they sound good in any order."],
+"Són els set acords diatònics de l'escala major: I i vi fan de tònica, IV i ii de subdominant, V i vii de dominant. El iii és ambigu, a prop de la tònica.":["Son los siete acordes diatónicos de la escala mayor: I y vi hacen de tónica, IV y ii de subdominante, V y vii de dominante. El iii es ambiguo, cercano a la tónica.","These are the seven diatonic chords of the major scale: I and vi act as tonic, IV and ii as subdominant, V and vii as dominant. The iii is ambiguous, close to the tonic."],
+"Dominants secundàries":["Dominantes secundarias","Secondary dominants"],
+"Porten a l'acord de sota":["Llevan al acorde de abajo","They lead to the chord below"],
+"Són acords de tensió. Cadascun empeny cap a l'acord que té just a sota, com si aquell fos casa per un moment. Posa'l just abans del seu acord.":["Son acordes de tensión. Cada uno empuja hacia el acorde que tiene justo debajo, como si ese fuera casa por un momento. Ponlo justo antes de su acorde.","These are tension chords. Each one pushes towards the chord right below it, as if that chord were home for a moment. Put it just before its chord."],
+"Són la dominant (V7) de cada grau. Porten la sensible de l'acord d'arribada, que resol pujant mig to. V/I és la dominant de la mateixa tonalitat.":["Son la dominante (V7) de cada grado. Llevan la sensible del acorde de llegada, que resuelve subiendo medio tono. V/I es la dominante de la propia tonalidad.","They are the dominant (V7) of each degree. They contain the leading note of the target chord, which resolves up a semitone. V/I is the dominant of the key itself."],
+"Intercanvi modal":["Intercambio modal","Modal interchange"],
+"Entra i surt per I, IV i V":["Entra y sal por I, IV y V","Enter and leave through I, IV and V"],
+"Són acords manllevats de la tonalitat menor que comença per la mateixa nota. Hi donen un color més fosc o nostàlgic sense canviar de tonalitat.":["Son acordes prestados de la tonalidad menor que empieza por la misma nota. Dan un color más oscuro o nostálgico sin cambiar de tonalidad.","These chords are borrowed from the minor key that starts on the same note. They add a darker or nostalgic colour without changing key."],
+"Venen de l'escala menor natural paral·lela, que rebaixa els graus 3, 6 i 7. El iv i el ii disminuït fan de subdominant menor.":["Vienen de la escala menor natural paralela, que rebaja los grados 3, 6 y 7. El iv y el ii disminuido hacen de subdominante menor.","They come from the parallel natural minor scale, which lowers degrees 3, 6 and 7. The iv and the diminished ii act as minor subdominant."],
+"Són els acords propis de la tonalitat menor. Sonen més foscos que els de major, i es poden barrejar en qualsevol ordre.":["Son los acordes propios de la tonalidad menor. Suenan más oscuros que los de mayor, y se pueden mezclar en cualquier orden.","These are the chords that belong to the minor key. They sound darker than the major ones, and you can mix them in any order."],
+"Surten de l'escala menor harmònica, amb el setè grau apujat. Per això V és major, vii és disminuït i ♭III és augmentat.":["Salen de la escala menor armónica, con el séptimo grado elevado. Por eso V es mayor, vii es disminuido y ♭III es aumentado.","They come from the harmonic minor scale, with a raised seventh degree. That is why V is major, vii is diminished and ♭III is augmented."],
+"Disminuïts i napolità":["Disminuidos y napolitano","Diminished and Neapolitan"],
+"Porten a V":["Llevan a V","They lead to V"],
+"Els disminuïts són acords inestables, com de pel·lícula de suspens: demanen moure's. El napolità és un acord major molt dramàtic. Tots porten a V.":["Los disminuidos son acordes inestables, como de película de suspense: piden moverse. El napolitano es un acorde mayor muy dramático. Todos llevan a V.","Diminished chords are unstable, like in a suspense film: they want to move. The Neapolitan is a very dramatic major chord. They all lead to V."],
+"Els quatre disminuïts són inversions del vii°7 de V: comparteixen les mateixes quatre notes. El napolità és ♭II en primera inversió i fa de subdominant.":["Los cuatro disminuidos son inversiones del vii°7 de V: comparten las mismas cuatro notas. El napolitano es ♭II en primera inversión y hace de subdominante.","The four diminished chords are inversions of the vii°7 of V: they share the same four notes. The Neapolitan is ♭II in first inversion and acts as subdominant."],
+"Disminuïts secundaris":["Disminuidos secundarios","Secondary diminished"],
+"Porten a iv i ♭VI":["Llevan a iv y ♭VI","They lead to iv and ♭VI"],
+"També són disminuïts inestables, però aquests empenyen cap a iv i ♭VI. Fes-los servir de pont just abans d'un d'aquests dos acords.":["También son disminuidos inestables, pero estos empujan hacia iv y ♭VI. Úsalos de puente justo antes de uno de estos dos acordes.","These are unstable diminished chords too, but they push towards iv and ♭VI. Use them as a bridge just before one of those two chords."],
+"Són inversions d'un mateix acord, que és alhora el vii°7 de iv i el de ♭VI. Les quatre notes estan separades per terceres menors.":["Son inversiones de un mismo acorde, que es a la vez el vii°7 de iv y el de ♭VI. Las cuatro notas están separadas por terceras menores.","They are inversions of one chord, which is both the vii°7 of iv and that of ♭VI. Its four notes are a minor third apart."],
+"casa":["casa","home"],
+"viatge":["viaje","away"],
+"tensió":["tensión","tense"],
+"És casa: la cançó hi descansa, i sovint hi comença i hi acaba.":["Es casa: la canción descansa aquí, y a menudo empieza y acaba aquí.","This is home: the song rests here, and often starts and ends here."],
+"Tònica.":["Tónica.","Tonic."],
+"És el parent trist de {I}: hi comparteix dues notes, però és menor.":["Es el pariente triste de {I}: comparten dos notas, pero es menor.","It is the sad relative of {I}: they share two notes, but this one is minor."],
+"Relatiu menor, amb funció de tònica.":["Relativo menor, con función de tónica.","Relative minor, with tonic function."],
+"Obre la cançó i la fa avançar, sense gaire tensió.":["Abre la canción y la hace avanzar, sin mucha tensión.","It opens the song up and moves it forward, without much tension."],
+"Subdominant.":["Subdominante.","Subdominant."],
+"S'assembla a {IV}, però és més suau. Prepara molt bé {V}.":["Se parece a {IV}, pero es más suave. Prepara muy bien {V}.","It is similar to {IV}, but softer. It sets up {V} very well."],
+"Subdominant. Forma la cadència ii, V, I.":["Subdominante. Forma la cadencia ii, V, I.","Subdominant. It forms the ii, V, I cadence."],
+"Crea tensió i demana tornar a {I}.":["Crea tensión y pide volver a {I}.","It creates tension and wants to go back to {I}."],
+"Dominant. Conté la sensible, que resol a la tònica.":["Dominante. Contiene la sensible, que resuelve a la tónica.","Dominant. It contains the leading note, which resolves to the tonic."],
+"És delicat i una mica misteriós. Va bé de pas cap a {vi} o {IV}.":["Es delicado y un poco misterioso. Va bien de paso hacia {vi} o {IV}.","It is delicate and a little mysterious. It works well on the way to {vi} or {IV}."],
+"Comparteix dues notes amb I i dues amb V.":["Comparte dos notas con I y dos con V.","It shares two notes with I and two with V."],
+"És disminuït, i per això sona inestable. Vol resoldre a {I}.":["Es disminuido, y por eso suena inestable. Quiere resolver en {I}.","It is diminished, so it sounds unstable. It wants to resolve to {I}."],
+"Les seves tres notes són dins de V7: funció de dominant.":["Sus tres notas están dentro de V7: función de dominante.","Its three notes are all in V7: dominant function."],
+"És {V} amb una nota més, la sèptima, que fa més forta la tensió cap a casa.":["Es {V} con una nota más, la séptima, que refuerza la tensión hacia casa.","It is {V} with one more note, the seventh, which makes the pull towards home stronger."],
+"Dominant de la tonalitat, amb tríton entre la tercera i la sèptima.":["Dominante de la tonalidad, con tritono entre la tercera y la séptima.","Dominant of the key, with a tritone between the third and the seventh."],
+"És major i sona amb força, molt de rock i de blues.":["Es mayor y suena con fuerza, muy de rock y de blues.","It is major and sounds strong, very rock and blues."],
+"Relatiu major de la tonalitat menor paral·lela.":["Relativo mayor de la tonalidad menor paralela.","Relative major of the parallel minor key."],
+"És major, ample i èpic, molt de banda sonora.":["Es mayor, amplio y épico, muy de banda sonora.","It is major, wide and epic, very film score."],
+"Sovint fa la cadència ♭VI, ♭VII, I.":["A menudo hace la cadencia ♭VI, ♭VII, I.","It often forms the ♭VI, ♭VII, I cadence."],
+"És la versió menor de {IV}. Fa un gir nostàlgic molt bonic abans de tornar a {I}.":["Es la versión menor de {IV}. Hace un giro nostálgico muy bonito antes de volver a {I}.","It is the minor version of {IV}. It makes a lovely nostalgic turn before going back to {I}."],
+"Subdominant menor: el ♭6 baixa mig to fins a la cinquena de I.":["Subdominante menor: el ♭6 baja medio tono hasta la quinta de I.","Minor subdominant: the ♭6 falls a semitone to the fifth of I."],
+"És major i relaxat, molt de rock. Torna a {I} sense gaire tensió.":["Es mayor y relajado, muy de rock. Vuelve a {I} sin mucha tensión.","It is major and relaxed, very rock. It goes back to {I} without much tension."],
+"Subtònica. En la cadència ♭VII, I no hi ha sensible.":["Subtónica. En la cadencia ♭VII, I no hay sensible.","Subtonic. The ♭VII, I cadence has no leading note."],
+"És disminuït i fosc. Va bé de pas cap a {V}.":["Es disminuido y oscuro. Va bien de paso hacia {V}.","It is diminished and dark. It works well on the way to {V}."],
+"Subdominant menor. En menor forma la cadència ii, V, i.":["Subdominante menor. En menor forma la cadencia ii, V, i.","Minor subdominant. In minor it forms the ii, V, i cadence."],
+"Tònica. Amb 7a porta la sèptima major de l'escala harmònica.":["Tónica. Con 7.ª lleva la séptima mayor de la escala armónica.","Tonic. With 7th, it takes the major seventh of the harmonic scale."],
+"És augmentat: sona estrany i suspès, com un somni.":["Es aumentado: suena extraño y suspendido, como un sueño.","It is augmented: it sounds strange and floating, like a dream."],
+"La cinquena augmentada és la sensible de la tonalitat.":["La quinta aumentada es la sensible de la tonalidad.","The augmented fifth is the leading note of the key."],
+"Fa avançar la cançó i manté el color fosc.":["Hace avanzar la canción y mantiene el color oscuro.","It moves the song forward and keeps the dark colour."],
+"És major: hi entra una mica de llum.":["Es mayor: entra un poco de luz.","It is major: a little light comes in."],
+"Submediant. Comparteix dues notes amb i.":["Submediante. Comparte dos notas con i.","Submediant. It shares two notes with i."],
+"Crea tensió i demana tornar a {i}.":["Crea tensión y pide volver a {i}.","It creates tension and wants to go back to {i}."],
+"Dominant major, gràcies a la sensible de l'escala harmònica.":["Dominante mayor, gracias a la sensible de la escala armónica.","Major dominant, thanks to the leading note of the harmonic scale."],
+"És disminuït i molt tens. Vol pujar mig to fins a {i}.":["Es disminuido y muy tenso. Quiere subir medio tono hasta {i}.","It is diminished and very tense. It wants to rise a semitone to {i}."],
+"Acord de sensible. Les seves tres notes són dins de V7.":["Acorde de sensible. Sus tres notas están dentro de V7.","Leading-note chord. Its three notes are all in V7."],
+"És disminuït i fosc. Prepara {V}.":["Es disminuido y oscuro. Prepara {V}.","It is diminished and dark. It sets up {V}."],
+"Subdominant. Forma la cadència ii, V, i.":["Subdominante. Forma la cadencia ii, V, i.","Subdominant. It forms the ii, V, i cadence."],
+"És el napolità: un acord major mig to per sobre de casa, molt dramàtic. La nota greu no és la que li dona nom, sinó la que va després de la barra.":["Es el napolitano: un acorde mayor medio tono por encima de casa, muy dramático. La nota grave no es la que le da nombre, sino la que va después de la barra.","This is the Neapolitan: a major chord a semitone above home, very dramatic. Its lowest note is not the one that names it, but the one after the slash."],
+"♭II en primera inversió (♭II6).":["♭II en primera inversión (♭II6).","♭II in first inversion (♭II6)."],
+"Fa de tensió cap a {x}, igual que {V} en fa cap a {I}. No és de la tonalitat, i per això sorprèn.":["Hace de tensión hacia {x}, igual que {V} la hace hacia {I}. No es de la tonalidad, y por eso sorprende.","It pulls towards {x}, just as {V} pulls towards {I}. It is not in the key, so it comes as a surprise."],
+"Dominant secundària.":["Dominante secundaria.","Secondary dominant."],
+"És un disminuït de pas. Els quatre d'aquesta fila tenen les mateixes notes: tria el que et vagi millor per al baix.":["Es un disminuido de paso. Los cuatro de esta fila tienen las mismas notas: elige el que te vaya mejor para el bajo.","It is a passing diminished chord. The four in this row have the same notes: pick the one that suits your bass line."],
+"Inversió del vii°7 de V.":["Inversión del vii°7 de V.","Inversion of the vii°7 of V."],
+"Inversió del vii°7 de iv i de ♭VI.":["Inversión del vii°7 de iv y de ♭VI.","Inversion of the vii°7 of iv and of ♭VI."],
+"Grau {0}.":["Grado {0}.","Degree {0}."],
+"Escolta: {0}":["Escuchar: {0}","Listen: {0}"],
+"<b>Casa</b> és repòs, <b>viatge</b> se'n va i <b>tensió</b> vol tornar a casa.":["<b>Casa</b> es reposo, <b>viaje</b> se aleja y <b>tensión</b> quiere volver a casa.","<b>Home</b> is rest, <b>away</b> moves off and <b>tense</b> wants to go back home."],
+"Què és?":["¿Qué es?","What is it?"],
+"Notes: {0}":["Notas: {0}","Notes: {0}"],
+"{0} de {1}":["{0} de {1}","{0} of {1}"],
+"Prova després: {0} o {1}.":["Prueba después: {0} o {1}.","Try next: {0} or {1}."],
+"Resol-lo a {0}.":["Resuélvelo en {0}.","Resolve it to {0}."],
+"Resol-lo a {0} o {1}.":["Resuélvelo en {0} o {1}.","Resolve it to {0} or {1}."],
+"Combina'l amb altres acords d'intercanvi modal o torna a {0}, {1} o {2}.":["Combínalo con otros acordes de intercambio modal o vuelve a {0}, {1} o {2}.","Combine it with other modal interchange chords or go back to {0}, {1} or {2}."],
+"Des d'aquí pots anar a qualsevol acord del mapa.":["Desde aquí puedes ir a cualquier acorde del mapa.","From here you can go to any chord on the map."],
+"Des d'aquí pots anar a qualsevol acord principal o dominant secundària.":["Desde aquí puedes ir a cualquier acorde principal o dominante secundaria.","From here you can go to any main chord or secondary dominant."],
+"1 temps":["1 tiempo","1 beat"],
+"{0} temps":["{0} tiempos","{0} beats"],
+"{0} t.":["{0} t.","{0} b."],
+"Encara és buida. Toca un acord del mapa per sentir-lo i prem «+» per posar-lo aquí.":["Aún está vacía. Toca un acorde del mapa para oírlo y pulsa «+» para ponerlo aquí.","It is still empty. Tap a chord on the map to hear it, then press “+” to put it here."],
+"Para":["Parar","Stop"],
+"Toca":["Tocar","Play"],
+"Mou a l'esquerra":["Mover a la izquierda","Move left"],
+"Mou a la dreta":["Mover a la derecha","Move right"],
+"Canvia la durada, ara {0}":["Cambiar la duración, ahora {0}","Change length, now {0}"],
+"Treu":["Quitar","Remove"],
+"Fet":["Listo","Done"],
+"Afegeix {0} a la cançó":["Añadir {0} a la canción","Add {0} to the song"],
+"Afegeix":["Añadir","Add"],
+"Desfés":["Deshacer","Undo"],
+"Copia":["Copiar","Copy"],
+"Copiat.":["Copiado.","Copied."],
+"No s'ha pogut copiar.":["No se ha podido copiar.","Could not copy."],
+"La clàssica del pop":["La clásica del pop","The pop classic"],
+"Tres acords i llestos":["Tres acordes y listo","Three chords and done"],
+"Comença trista i s'obre":["Empieza triste y se abre","Starts sad, then opens up"],
+"Balada dels anys cinquanta":["Balada de los años cincuenta","Fifties ballad"],
+"Fosca i senzilla":["Oscura y sencilla","Dark and simple"],
+"Balada trista":["Balada triste","Sad ballad"],
+"Dramàtica":["Dramática","Dramatic"],
+"Va creixent":["Va creciendo","Keeps building"],
+"Només acords principals":["Solo acordes principales","Main chords only"],
+"Amb dominant secundària":["Con dominante secundaria","With a secondary dominant"],
+"Amb intercanvi modal":["Con intercambio modal","With modal interchange"],
+"Amb tots dos colors":["Con los dos colores","With both colours"],
+"Aire de jazz":["Aire de jazz","Jazz feel"],
+"Amb disminuït secundari":["Con disminuido secundario","With a secondary diminished"],
+"Amb acord napolità":["Con acorde napolitano","With the Neapolitan chord"],
+"Napolità i disminuït":["Napolitano y disminuido","Neapolitan and diminished"],
+"Acord":["Acorde","Chord"],
+"Són tres notes o més que sonen alhora. La nota que li dona nom es diu fonamental, i als dibuixos la veuràs en corall (al piano, dins d'un cercle blanc).":["Son tres notas o más que suenan a la vez. La nota que le da nombre se llama fundamental, y en los dibujos la verás en coral (en el piano, dentro de un círculo blanco).","Three or more notes sounding together. The note that names it is called the root, and the diagrams show it in coral (on the piano, inside a white circle)."],
+"Tonalitat":["Tonalidad","Key"],
+"És la família de notes de la cançó, i té una nota que fa de casa. Si et queda massa aguda o massa greu per cantar, canvia la nota principal a dalt i tota la cançó es mou.":["Es la familia de notas de la canción, y tiene una nota que hace de casa. Si te queda demasiado aguda o demasiado grave para cantar, cambia la nota principal arriba y toda la canción se mueve.","The family of notes in the song, with one note that acts as home. If it is too high or too low for you to sing, change the main note at the top and the whole song moves."],
+"Acord major":["Acorde mayor","Major chord"],
+"Sona obert i alegre. S'escriu només amb el nom de la nota.":["Suena abierto y alegre. Se escribe solo con el nombre de la nota.","It sounds open and happy. It is written with just the note name."],
+"Acord menor":["Acorde menor","Minor chord"],
+"Sona més trist o íntim. S'escriu amb una «m». Només canvia una nota respecte del major, mig to més avall.":["Suena más triste o íntimo. Se escribe con una «m». Solo cambia una nota respecto al mayor, medio tono más abajo.","It sounds sadder or more intimate. It is written with an “m”. Only one note differs from the major chord, a semitone lower."],
+"Acord disminuït (dim)":["Acorde disminuido (dim)","Diminished chord (dim)"],
+"Sona inestable i tens, i gairebé sempre va de pas cap a un altre acord. És un acord menor amb la cinquena mig to més avall.":["Suena inestable y tenso, y casi siempre va de paso hacia otro acorde. Es un acorde menor con la quinta medio tono más abajo.","It sounds unstable and tense, and is nearly always on its way to another chord. It is a minor chord with the fifth a semitone lower."],
+"Acord augmentat (aug)":["Acorde aumentado (aug)","Augmented chord (aug)"],
+"Sona suspès i estrany. És un acord major amb la cinquena mig to més amunt.":["Suena suspendido y extraño. Es un acorde mayor con la quinta medio tono más arriba.","It sounds floating and strange. It is a major chord with the fifth a semitone higher."],
+"Sèptima (7, maj7, m7)":["Séptima (7, maj7, m7)","Seventh (7, maj7, m7)"],
+"És una quarta nota afegida a l'acord. El 7 hi posa tensió, el maj7 el fa dolç i el m7 suavitza el menor.":["Es una cuarta nota añadida al acorde. El 7 le pone tensión, el maj7 lo hace dulce y el m7 suaviza el menor.","A fourth note added to the chord. The 7 adds tension, the maj7 makes it sweet and the m7 softens the minor."],
+"Graus (I, ii, V...)":["Grados (I, ii, V...)","Degrees (I, ii, V...)"],
+"Els números romans diuen quin lloc ocupa l'acord dins la tonalitat. En majúscula és major o augmentat, i en minúscula és menor o disminuït. Així una progressió serveix per a qualsevol tonalitat.":["Los números romanos dicen qué lugar ocupa el acorde en la tonalidad. En mayúscula es mayor o aumentado, y en minúscula es menor o disminuido. Así una progresión sirve para cualquier tonalidad.","Roman numerals say where the chord sits in the key. Upper case is major or augmented, and lower case is minor or diminished. That way a progression works in any key."],
+"V/ii, V/V...":["V/ii, V/V...","V/ii, V/V..."],
+"Es llegeix «cinquè de». V/ii és l'acord que crea tensió cap a ii.":["Se lee «quinto de». V/ii es el acorde que crea tensión hacia ii.","Read it as “five of”. V/ii is the chord that creates tension towards ii."],
+"m7♭5 i dim7":["m7♭5 y dim7","m7♭5 and dim7"],
+"El m7♭5, o semidisminuït, porta sèptima menor. El dim7 porta sèptima disminuïda i divideix l'octava en quatre parts iguals.":["El m7♭5, o semidisminuido, lleva séptima menor. El dim7 lleva séptima disminuida y divide la octava en cuatro partes iguales.","The m7♭5, or half-diminished, has a minor seventh. The dim7 has a diminished seventh and splits the octave into four equal parts."],
+"Acord amb barra (B♭/D)":["Acorde con barra (B♭/D)","Slash chord (B♭/D)"],
+"La nota de després de la barra va al baix. Aquí és la tercera de l'acord, és a dir, primera inversió. A l'ukelele la nota greu pot canviar segons la posició.":["La nota de después de la barra va en el bajo. Aquí es la tercera del acorde, es decir, primera inversión. En el ukelele la nota grave puede cambiar según la posición.","The note after the slash goes in the bass. Here it is the third of the chord, that is, first inversion. On the ukulele the lowest note can vary with the position."],
+"Tot avall":["Todo abajo","All down"],
+"Bàsic":["Básico","Basic"],
+"Pop i folk":["Pop y folk","Pop and folk"],
+"Seguit":["Seguido","Non-stop"],
+"Amb cop apagat":["Con golpe apagado","With muted hit"],
+"Contratemps":["Contratiempo","Offbeat"],
+"avall":["abajo","down"],
+"amunt":["arriba","up"],
+"cop apagat":["golpe apagado","muted"],
+"silenci":["silencio","rest"],
+"El meu patró":["Mi patrón","My pattern"],
+"Temps {0}: {1}":["Tiempo {0}: {1}","Beat {0}: {1}"],
+"Contratemps {0}: {1}":["Contratiempo {0}: {1}","Offbeat {0}: {1}"],
+"i":["y","&amp;"],
+"Comença a compondre":["Empezar a componer","Start composing"],
+"Nivell principiant":["Nivel principiante","Beginner level"],
+"Nivell intermedi":["Nivel intermedio","Intermediate level"],
+"Nivell avançat":["Nivel avanzado","Advanced level"],
+"{0} al piano: {1}":["{0} en el piano: {1}","{0} on the piano: {1}"]};
+const T=(t,...a)=>((S.ui==='ca'?t:TR[t]?.[S.ui==='es'?0:1])??t).replace(/\{(\d)\}/g,(_,i)=>a[i]);
+// fixed texts in the HTML: remember the Catalan original of each text node and label
+const FIXED=[];{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+ while(n=w.nextNode()){const t=n.data.trim();const x=n;if(TR[t]&&x.parentNode.tagName!=='SCRIPT')FIXED.push([v=>x.data=v,t])}
+ document.querySelectorAll('[aria-label]').forEach(e=>FIXED.push([v=>e.setAttribute('aria-label',v),e.getAttribute('aria-label')]))}
+function translate(){document.documentElement.lang=S.ui;$('ui').value=S.ui;$('lat').value=S.lat;FIXED.forEach(([set,t])=>set(T(t)))}
+/* ---------- theory ---------- */
+const KM=['C','D♭','D','E♭','E','F','G♭','G','A♭','A','B♭','B'],Km=['A','B♭','B','C','C♯','D','E♭','E','F','F♯','G','G♯'];
+const LET='CDEFGAB',NAT=[0,2,4,5,7,9,11],LAT={C:'Do',D:'Re',E:'Mi',F:'Fa',G:'Sol',A:'La',B:'Si'};
+const SH=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'],FL=['C','D♭','D','E♭','E','F','G♭','G','A♭','A','B♭','B'];
+// quality: semitones, letter steps, full suffix, short suffix
+const Q={maj:[[0,4,7],[0,2,4],''],min:[[0,3,7],[0,2,4],'m'],dim:[[0,3,6],[0,2,4],'dim'],aug:[[0,4,8],[0,2,4],'aug'],
+'7':[[0,4,7,10],[0,2,4,6],'7'],maj7:[[0,4,7,11],[0,2,4,6],'maj7'],m7:[[0,3,7,10],[0,2,4,6],'m7'],m7b5:[[0,3,6,10],[0,2,4,6],'m7♭5'],
+dim7:[[0,3,6,9],[0,2,4,6],'dim7'],mM7:[[0,3,7,11],[0,2,4,6],'m(maj7)','mM7'],aM7:[[0,4,8,11],[0,2,4,6],'aug(maj7)','+M7'],inv:[[0,4,7],[0,2,4],'']};
+// id, zone, column, roman, letter step, semitones, simple quality, seventh quality
+const MAP={M:[['V/I','dom',1,'V/I',4,7,'7','7'],['V/vi','dom',2,'V/vi',2,4,'7','7'],['V/IV','dom',3,'V/IV',0,0,'7','7'],['V/ii','dom',4,'V/ii',5,9,'7','7'],['V/V','dom',5,'V/V',1,2,'7','7'],['V/iii','dom',6,'V/iii',6,11,'7','7'],
+['I','main',1,'I',0,0,'maj','maj7'],['vi','main',2,'vi',5,9,'min','m7'],['IV','main',3,'IV',3,5,'maj','maj7'],['ii','main',4,'ii',1,2,'min','m7'],['V','main',5,'V',4,7,'maj','7'],['iii','main',6,'iii',2,4,'min','m7'],['vii','main',7,'vii',6,11,'dim','m7b5'],
+['bIII','mod',1,'♭III',2,3,'maj','maj7'],['bVI','mod',3,'♭VI',5,8,'maj','maj7'],['iv','mod',4,'iv',3,5,'min','m7'],['bVII','mod',5,'♭VII',6,10,'maj','7'],['iid','mod',7,'ii',1,2,'dim','m7b5']],
+m:[['#iv','dom',1,'♯iv',3,6,'dim7','dim7'],['#vi','dom',2,'♯vi',5,9,'dim7','dim7'],['id','dom',3,'i',0,0,'dim7','dim7'],['iiid','dom',4,'♭iii',2,3,'dim7','dim7'],['bII','dom',5,'♭II',1,1,'inv','inv'],
+['i','main',1,'i',0,0,'min','mM7'],['III','main',2,'♭III',2,3,'aug','aM7'],['iv','main',3,'iv',3,5,'min','m7'],['VI','main',4,'♭VI',5,8,'maj','maj7'],['V','main',5,'V',4,7,'maj','7'],['vii','main',6,'♯vii',6,11,'dim','dim7'],['ii','main',7,'ii',1,2,'dim','m7b5'],
+['bvii','mod',1,'♭vii',6,10,'dim7','dim7'],['#i','mod',2,'♯i',0,1,'dim7','dim7'],['#iii','mod',3,'♯iii',2,4,'dim7','dim7'],['vd','mod',4,'v',4,7,'dim7','dim7']]};
+const def=(m,id)=>MAP[m].find(d=>d[0]===id);
+function next(m,id){ // which chords can follow
+ const z=def(m,id)[1],all=MAP[m],zone=k=>all.filter(d=>d[1]===k).map(d=>d[0]);
+ if(m==='M'){
+  if(z==='dom')return[id.slice(2)];
+  if(z==='mod')return[...zone('mod'),'I','IV','V'];
+  return[...zone('main'),...zone('dom'),...(['I','IV','V'].includes(id)?zone('mod'):[])];
+ }
+ if(z==='dom')return id==='bII'?['V','#iv','#vi','id','iiid']:[...zone('dom'),'V'];
+ if(z==='mod')return[...zone('mod'),'iv','VI'];
+ return all.map(d=>d[0]);
+}
+const S={inst:'guitar',k:0,mode:'M',sev:0,pat:'strum',strum:'D.DU.UDU',lat:0,bpm:92,lvl:0,step:0,back:0,cur:{m:'M',id:'I'},v:0,at:-1,song:[]};
+try{Object.assign(S,JSON.parse(localStorage.getItem('chordlinks')||'{}'))}catch(e){}
+Object.assign(S,window.claude?.hot?.data||{});
+S.song.forEach(i=>i.k??=S.k); // songs saved before chords had their own key
+if(!S.own){if(S.fresh)S.song=[];S.own=1}delete S.fresh;if(!S.step)S.step=S.ready?(S.song.length?5:2):1;delete S.ready;S.at=-1;if(S.step>3&&!S.song.length)S.step=3; // earlier versions filled the song with an example; drop it if untouched
+if(!['ca','es','en'].includes(S.ui)){const l=(navigator.language||'').slice(0,2);S.ui=!S.used&&['es','en'].includes(l)?l:'ca'}
+window.claude?.hot?.snapshot?.(()=>S);
+const save=()=>{try{localStorage.setItem('chordlinks',JSON.stringify(S))}catch(e){}};
+const L=()=>S.lvl||1;
+const tonic=m=>(m==='M'?KM:Km)[S.k];
+const pcOf=n=>mod(NAT[LET.indexOf(n[0])]+(n[1]==='♯')-(n[1]==='♭'),12);
+function spell(root,step,semi){
+ const li=mod(LET.indexOf(root[0])+step,7),pc=mod(pcOf(root)+semi,12),a=mod(pc-NAT[li]+6,12)-6;
+ return a===0?LET[li]:a===1?LET[li]+'♯':a===-1?LET[li]+'♭':(a>0?SH:FL)[pc];
+}
+const show=n=>S.lat?LAT[n[0]]+n.slice(1):n;
+function chord(m,id,s,k=S.k){
+ const d=def(m,id),q=d[s?7:6],root=spell((m==='M'?KM:Km)[k],d[4],d[5]);
+ const notes=Q[q][0].map((x,i)=>spell(root,Q[q][1][i],x)),sl=q==='inv'?'/'+show(notes[1]):'';
+ return{root,q,zone:d[1],notes,pcs:Q[q][0].map(x=>mod(pcOf(root)+x,12)),suf:Q[q][2]+sl,short:(Q[q][3]||Q[q][2])+sl,name:show(root)+Q[q][2]+sl};
+}
+const raw=q=>{const root=tonic(S.mode);return{q,pcs:Q[q][0].map(x=>mod(pcOf(root)+x,12)),name:show(root)+Q[q][2]}};
+/* ---------- fingerings (-1 = muted) ---------- */
+const X=-9,TUN={guitar:[40,45,50,55,59,64],uke:[67,60,64,69]};
+const GS={ // movable shapes: E root, A root, D root
+maj:[[0,2,2,1,0,0],[X,0,2,2,2,0],[X,X,0,2,3,2]],min:[[0,2,2,0,0,0],[X,0,2,2,1,0],[X,X,0,2,3,1]],'7':[[0,2,0,1,0,0],[X,0,2,0,2,0],[X,X,0,2,1,2]],
+maj7:[[0,2,1,1,0,0],[X,0,2,1,2,0],[X,X,0,2,2,2]],m7:[[0,2,0,0,0,0],[X,0,2,0,1,0],[X,X,0,2,1,1]],m7b5:[[0,X,0,0,-1,X],[X,0,1,0,1,X],[X,X,0,1,1,1]],
+dim:[[0,1,2,0,X,X],[X,0,1,2,1,X],[X,X,0,1,3,1]],dim7:[[0,X,-1,0,-1,X],[X,0,1,-1,1,X],[X,X,0,1,0,1]],aug:[[0,X,2,1,1,X],[X,0,3,2,2,X],[X,X,0,3,3,2]],
+mM7:[[0,2,1,0,0,0],[X,0,2,1,1,0],[X,X,0,2,2,1]],aM7:[[0,X,1,1,1,X],[X,0,3,1,2,X],[X,X,0,3,2,2]],inv:[[0,X,2,0,1,X],[X,0,-2,-2,-2,X],[X,X,0,-2,-1,-2]]};
+const GO={'0maj':'x32010','7maj':'320003','0 7':'x32310','7 7':'320001','11 7':'x21202','0maj7':'x32000','7maj7':'320002','5maj7':'xx3210','0aug':'x32110'};
+const UO={'0maj':'0003','9min':'2000','5maj':'2010','7maj':'0232','2min':'2210','4min':'0432','2maj':'2220','9maj':'2100','4maj':'4442','11min':'4222','10maj':'3211','11maj':'4322','0min':'0333','7min':'0231','5min':'1013','3maj':'0331','8maj':'5343','1maj':'1114','6maj':'3121','6min':'2120','1min':'1104','7 7':'0212','0 7':'0001','2 7':'2223','4 7':'1202','9 7':'0100','11 7':'2322','5 7':'2310'};
+const parse=s=>[...s].map(c=>c==='x'?-1:+c),okey=c=>c.pcs[0]+(c.q==='7'?' 7':c.q==='inv'?'maj':c.q);
+const cache={};
+function voicings(c,inst=S.inst){
+ const ck=inst+c.pcs[0]+c.q;if(cache[ck])return cache[ck];
+ let out=[];
+ if(inst==='piano'){
+  const n=c.pcs.length,iv=Q[c.q][0];
+  for(let i=0;i<n;i++){let base=48+c.pcs[0];const mi=iv.map((x,j)=>base+x+(j<i?12:0)).sort((a,b)=>a-b);out.push(mi[0]>=60?mi.map(x=>x-12):mi)}
+  if(c.q==='inv')out.push(out.shift());
+ }else if(inst==='guitar'){
+  const o=GO[okey(c)];if(o&&c.q!=='inv')out.push(parse(o));
+  const r=c.q==='inv'?c.pcs[1]:c.pcs[0],sh=[];
+  GS[c.q].forEach((g,i)=>{let f=mod(r-TUN.guitar[i],12);if(Math.min(...g.filter(x=>x!==X))+f<0)f+=12;const fr=g.map(x=>x===X?-1:x+f);sh.push(fr)});
+  sh.sort((a,b)=>Math.max(...a)-Math.max(...b));out.push(...sh.filter(f=>Math.max(...f)<=15));
+ }else{
+  const o=UO[okey(c)];if(o)out.push(parse(o));
+  const gen=[],T=TUN.uke,op=T.map(t=>{const a=[];for(let f=0;f<=12;f++)if(c.pcs.includes((t+f)%12))a.push(f);return a});
+  for(const a of op[0])for(const b of op[1])for(const d of op[2])for(const e of op[3]){
+   const f=[a,b,d,e],p=f.filter(x=>x),mx=Math.max(0,...p),mn=p.length?Math.min(...p):0;
+   if(mx-mn>3||(mn>4&&p.length<4))continue;
+   if(new Set(f.map((x,i)=>(T[i]+x)%12)).size<c.pcs.length)continue;
+   const fingers=p.length===4?1+p.filter(x=>x>mn).length:p.length;
+   if(fingers<=4)gen.push([mx+(mx-mn)*.6+fingers*.5,f]);
+  }
+  gen.sort((x,y)=>x[0]-y[0]);out.push(...gen.map(g=>g[1]));
+ }
+ const seen=new Set();out=out.filter(f=>!seen.has(''+f)&&seen.add(''+f)).slice(0,4);
+ return cache[ck]=out;
+}
+const midi=f=>S.inst==='piano'?f:f.map((x,i)=>x<0?0:TUN[S.inst][i]+x).filter(Boolean);
+/* ---------- diagrams ---------- */
+const INK='var(--gray-12)',ACC='var(--coral-graphic)',KEY='var(--coral)',ONKEY='var(--coral-contrast)',SUB='var(--gray-11)';
+function fretSvg(f,c){
+ const n=f.length,p=f.filter(x=>x>0),mx=Math.max(1,...p),mn=p.length?Math.min(...p):1,base=mx<=4?1:mn,rows=Math.max(4,mx-base+1);
+ const sx=n===6?22:30,x0=26,y0=24,rh=30,W=x0*2+sx*(n-1),H=y0+rh*rows+24,col=INK;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${c.name}: ${f.map(x=>x<0?'x':x).join(' ')}" font-family="system-ui,sans-serif">`;
+ for(let r=0;r<=rows;r++)s+=`<path d="M${x0} ${y0+r*rh}H${W-x0}" stroke="${INK}" stroke-width="${r===0&&base===1?6:1.4}" stroke-linecap="square"/>`;
+ for(let i=0;i<n;i++)s+=`<path d="M${x0+i*sx} ${y0}V${y0+rows*rh}" stroke="${INK}" stroke-width="1.4"/>`;
+ if(base>1)s+=`<text x="${x0-12}" y="${y0+20}" font-size="14" font-weight="600" text-anchor="end">${base}</text>`;
+ const lo=f.map((x,i)=>x===mn?i:-1).filter(i=>i>=0),need=p.length>(n===6?4:3)||(lo.length>2);
+ if(lo.length>1&&need&&f.slice(lo[0],lo[lo.length-1]+1).every(x=>x<0||x>=mn))s+=`<rect x="${x0+lo[0]*sx-9}" y="${y0+(mn-base+.5)*rh-9}" width="${(lo[lo.length-1]-lo[0])*sx+18}" height="18" rx="9" fill="${col}"/>`;
+ f.forEach((x,i)=>{const cx=x0+i*sx,root=x>=0&&(TUN[S.inst][i]+x)%12===c.pcs[0];
+  if(x<0)s+=`<path d="M${cx-4} 8l8 8m0-8l-8 8" stroke="${SUB}" stroke-width="2"/>`;
+  else if(x===0)s+=`<circle cx="${cx}" cy="12" r="5" fill="${root?ACC:'none'}" stroke="${root?ACC:INK}" stroke-width="2"/>`;
+  else s+=`<circle cx="${cx}" cy="${y0+(x-base+.5)*rh}" r="9.5" fill="${root?ACC:col}"/>`;
+  if(x>=0){const pc=(TUN[S.inst][i]+x)%12;s+=`<text x="${cx}" y="${H-5}" font-size="12" text-anchor="middle" fill="${SUB}">${show(c.notes[c.pcs.indexOf(pc)])}</text>`}});
+ return s+'</svg>';
+}
+function pianoSvg(m,c){
+ const wh=[0,2,4,5,7,9,11],lo=48,W=14,kw=24,H=118,col=INK,hi=x=>m.includes(x)?KEY:0,rt=x=>x%12===c.pcs[0],nm=x=>show(c.notes[c.pcs.indexOf(x%12)]);
+ let s='',b='';const cnt=7*2;
+ for(let i=0;i<cnt;i++){const x=lo+12*(i/7|0)+wh[i%7],h=hi(x);
+  s+=`<rect x="${i*kw+1}" y="1" width="${kw}" height="${H}" rx="3" fill="${h||'#fff'}" stroke="${INK}" stroke-width="1.3"/>`;
+  if(h)s+=(rt(x)?`<circle cx="${i*kw+13}" cy="${H-14}" r="10.500" fill="#fff"/>`:'')+`<text x="${i*kw+13}" y="${H-(S.lat?10:9)}" font-size="${S.lat?11:14}" font-weight="700" fill="${ONKEY}" text-anchor="middle">${nm(x)}</text>`;
+  if(![2,6].includes(i%7)){const y=x+1,g=hi(y);b+=`<rect x="${(i+1)*kw-6.5}" y="1" width="15" height="70" rx="2" fill="${g||INK}" stroke="${g?'#fff':INK}" stroke-width="${g?2:1}"/>`;
+   if(g)b+=`<circle cx="${(i+1)*kw+1}" cy="57" r="${rt(y)?5.500:2.500}" fill="#fff"/>`}}
+ return`<svg viewBox="0 0 ${cnt*kw+2} ${H+2}" role="img" aria-label="${T('{0} al piano: {1}',c.name,c.notes.map(show).join(' '))}" font-family="system-ui,sans-serif">${s}${b}</svg>`;
+}
+/* ---------- sound ---------- */
+let ac,out,bufs={},live=[];
+function audio(){
+ if(!ac){try{navigator.audioSession.type='playback'}catch(e){}
+  ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createDynamicsCompressor();const g=ac.createGain();g.gain.value=.55;out.connect(g).connect(ac.destination)}
+ if(ac.state!=='running')ac.resume().catch(()=>{});
+ return ac;
+}
+function buf(n){
+ const k=S.inst+n;if(bufs[k])return bufs[k];
+ const sr=ac.sampleRate,f=440*2**((n-69)/12),len=sr*2.4|0,b=ac.createBuffer(1,len,sr),d=b.getChannelData(0);let rate=1;
+ if(S.inst==='piano'){
+  for(let h=1;h<=7;h++){if(f*h>sr/2.2)break;const w=2*Math.PI*f*h*Math.sqrt(1+.0003*h*h)/sr,a=.42/h**1.35,dk=(1.3+h*.75)/sr;for(let i=0;i<len;i++)d[i]+=a*Math.sin(w*i)*Math.exp(-dk*i)}
+  for(let i=0;i<150;i++)d[i]*=i/150;
+ }else{
+  const N=Math.round(sr/f-.5),r=new Float32Array(N);rate=f*(N+.5)/sr;let p=0;
+  for(let i=0;i<N;i++){const w=Math.random()*2-1;p=S.inst==='uke'?p*.55+w*.45:p*.35+w*.65;r[i]=p}
+  const damp=S.inst==='uke'?.991:.9965;
+  for(let i=0,j=0;i<len;i++){const nx=(j+1)%N;d[i]=r[j]*.75;r[j]=(r[j]+r[nx])*.5*damp;j=nx}
+ }
+ for(let i=0;i<2000;i++)d[len-1-i]*=i/2000;
+ return bufs[k]={b,rate};
+}
+function note(n,t,v=1,dur=2.3){
+ const x=buf(n),s=ac.createBufferSource(),g=ac.createGain();s.buffer=x.b;s.playbackRate.value=x.rate;
+ g.gain.setValueAtTime(v,t);g.gain.setValueAtTime(v,t+Math.max(.05,dur-.06));g.gain.linearRampToValueAtTime(0,t+dur);
+ s.connect(g).connect(out);s.start(t);s.stop(t+dur+.02);live.push(s);s.onended=()=>live=live.filter(y=>y!==s);
+}
+const strum=(ns,t,v,dur,gap=S.inst==='piano'?.004:.018)=>ns.forEach((n,i)=>note(n,t+i*gap,v,dur-i*gap));
+const hush=()=>{live.forEach(s=>{try{s.stop()}catch(e){}});live=[]};
+function hear(c,v){stop();audio();hush();const l=voicings(c);strum(midi(l[v%l.length]),ac.currentTime+.03,.8,2.2,.03)}
+let timer=0,nowI=-1,pi=0,pt=0,playing=false,marks=[],demo=null,gb=0,hits=[];
+// one stroke: D down, U up (thin strings only), X muted
+function stroke(k,ns,t,strong,dur,gap=.018){
+ if(S.inst==='piano')gap=.004;
+ if(k==='D')strum(ns,t,strong?.85:.65,dur,gap);
+ else if(k==='U')strum([...ns].reverse().slice(0,S.inst==='uke'?3:4),t,.45,dur,Math.min(.012,gap));
+ else if(k==='X')strum(ns,t,.4,.1,.005);
+}
+// b beats of the written pattern, starting at beat `from` of the bar; each stroke rings until the next one
+function pattern(ns,t,b,from,bt){
+ const len=S.strum.length,per=len/4,n=b*per,dt=bt/per,at=i=>S.strum[(from*per+i)%len],rumba=RUMBA.includes(S.strum),strong=i=>rumba?i%8===3||i%8===6:i%(per*2)===0;
+ for(let i=0;i<n;i++){hits.push([t+i*dt,(from*per+i)%len]);if(at(i)==='.')continue;
+  let j=i+1;while(j<n&&at(j)==='.')j++;
+  stroke(at(i),ns,t+i*dt,strong((from*per+i)%len),Math.min(2.3,(j-i)*dt),Math.min(.018,dt/9))}
+}
+function schedule(){
+ while(playing&&pt<ac.currentTime+.25){
+  if(demo){if(pi>=demo.length)break}
+  else{if(!S.song.length){stop();return}pi%=S.song.length}
+  const it=demo?demo[pi]:S.song[pi],c=it.c||chord(it.m,it.id,it.s,it.k),l=voicings(c),ns=it.n||midi(l[((it.v||{})[S.inst]||0)%l.length]),bt=60/S.bpm,t=pt;
+  if(!demo&&pi===0)gb=0;
+  if(it.pat)pattern(ns,t,it.b,0,bt);
+  else if(demo)strum(ns,t,.8,it.b*bt,.03);
+  else if(S.pat==='hit')strum(ns,t,.8,Math.min(2.3,it.b*bt));
+  else if(S.pat==='arp')for(let i=0;i<it.b*2;i++){const u=ns.length>1?[...ns,...ns.slice(1,-1).reverse()]:ns;note(u[i%u.length],t+i*bt/2,i?.65:.9,Math.min(2.2,(it.b-i/2)*bt))}
+  else if(S.inst!=='piano')pattern(ns,t,it.b,gb,bt);
+  else for(let i=0;i<it.b;i++){strum(ns,t+i*bt,i%2?.5:.8,bt*(i%4===1||i%4===3?.5:1));if(i%2)strum(ns.slice(1),t+(i+.5)*bt,.38,bt*.5)}
+  marks.push([t,pi]);pt+=it.b*bt;gb+=it.b;pi++;
+ }
+ while(hits.length&&hits[0][0]<=ac.currentTime+.03){const h=hits.shift()[1];document.querySelectorAll('.slot').forEach((e,i)=>e.classList.toggle('now',i===h))}
+ while(marks.length&&marks[0][0]<=ac.currentTime+.03){const i=marks.shift()[1];nowI=demo?-1:i;if(demo){document.querySelectorAll('.bn').forEach(e=>e.classList.toggle('now',+e.dataset.b===demo[i].w));document.querySelectorAll('.pl,.wd').forEach(e=>e.classList.toggle('now',demo[i].o!==undefined&&+e.dataset.i===demo[i].o));document.querySelectorAll('.tile').forEach(e=>e.classList.toggle('now',!!demo[i].id&&e.dataset.id===demo[i].id));continue}document.querySelectorAll('.chip').forEach((e,j)=>{e.classList.toggle('now',j===i);if(j===i&&S.step<5){const o=$('song'),p=e.parentNode;if(p.offsetLeft-o.offsetLeft<o.scrollLeft||p.offsetLeft-o.offsetLeft+p.offsetWidth>o.scrollLeft+o.clientWidth)o.scrollLeft=p.offsetLeft-o.offsetLeft-20}})}
+ if(playing&&demo&&pi>=demo.length&&ac.currentTime>=pt)stop();
+}
+function play(seq){const d=Array.isArray(seq)?seq:null;if(!d&&!S.song.length)return;stop();audio();hush();demo=d;playing=true;marks=[];hits=[];gb=0;pi=!d&&S.at>=0?S.at:0;pt=ac.currentTime+.08;timer=setInterval(schedule,40);schedule();bar()}
+function stop(){if(!playing)return;playing=false;demo=null;clearInterval(timer);hush();document.querySelectorAll('.now').forEach(e=>e.classList.remove('now'));bar()}
+/* ---------- view ---------- */
+const TXT={
+M:{main:['Acords principals','Comença aquí i barreja\'ls',
+  'Són els acords que surten de les notes de la tonalitat. Com que comparteixen notes, sonen bé en qualsevol ordre.','Són els set acords diatònics de l\'escala major: I i vi fan de tònica, IV i ii de subdominant, V i vii de dominant. El iii és ambigu, a prop de la tònica.','I IV V I'],
+ dom:['Dominants secundàries','Porten a l\'acord de sota',
+  'Són acords de tensió. Cadascun empeny cap a l\'acord que té just a sota, com si aquell fos casa per un moment. Posa\'l just abans del seu acord.','Són la dominant (V7) de cada grau. Porten la sensible de l\'acord d\'arribada, que resol pujant mig to. V/I és la dominant de la mateixa tonalitat.','I V/IV IV I'],
+ mod:['Intercanvi modal','Entra i surt per I, IV i V',
+  'Són acords manllevats de la tonalitat menor que comença per la mateixa nota. Hi donen un color més fosc o nostàlgic sense canviar de tonalitat.','Venen de l\'escala menor natural paral·lela, que rebaixa els graus 3, 6 i 7. El iv i el ii disminuït fan de subdominant menor.','I IV iv I']},
+m:{main:['Acords principals','Comença aquí i barreja\'ls',
+  'Són els acords propis de la tonalitat menor. Sonen més foscos que els de major, i es poden barrejar en qualsevol ordre.','Surten de l\'escala menor harmònica, amb el setè grau apujat. Per això V és major, vii és disminuït i ♭III és augmentat.','i iv V i'],
+ dom:['Disminuïts i napolità','Porten a V',
+  'Els disminuïts són acords inestables, com de pel·lícula de suspens: demanen moure\'s. El napolità és un acord major molt dramàtic. Tots porten a V.','Els quatre disminuïts són inversions del vii°7 de V: comparteixen les mateixes quatre notes. El napolità és ♭II en primera inversió i fa de subdominant.','i #iv V i'],
+ mod:['Disminuïts secundaris','Porten a iv i ♭VI',
+  'També són disminuïts inestables, però aquests empenyen cap a iv i ♭VI. Fes-los servir de pont just abans d\'un d\'aquests dos acords.','Són inversions d\'un mateix acord, que és alhora el vii°7 de iv i el de ♭VI. Les quatre notes estan separades per terceres menors.','i #iii iv V i']}};
+// per chord: [role for beginners, plain explanation, theory]
+const WHY={M:{I:['casa','És casa: la cançó hi descansa, i sovint hi comença i hi acaba.','Tònica.'],
+vi:['casa','És el parent trist de {I}: hi comparteix dues notes, però és menor.','Relatiu menor, amb funció de tònica.'],
+IV:['viatge','Obre la cançó i la fa avançar, sense gaire tensió.','Subdominant.'],
+ii:['viatge','S\'assembla a {IV}, però és més suau. Prepara molt bé {V}.','Subdominant. Forma la cadència ii, V, I.'],
+V:['tensió','Crea tensió i demana tornar a {I}.','Dominant. Conté la sensible, que resol a la tònica.'],
+iii:['casa','És delicat i una mica misteriós. Va bé de pas cap a {vi} o {IV}.','Comparteix dues notes amb I i dues amb V.'],
+vii:['tensió','És disminuït, i per això sona inestable. Vol resoldre a {I}.','Les seves tres notes són dins de V7: funció de dominant.'],
+'V/I':['','És {V} amb una nota més, la sèptima, que fa més forta la tensió cap a casa.','Dominant de la tonalitat, amb tríton entre la tercera i la sèptima.'],
+bIII:['','És major i sona amb força, molt de rock i de blues.','Relatiu major de la tonalitat menor paral·lela.'],
+bVI:['','És major, ample i èpic, molt de banda sonora.','Sovint fa la cadència ♭VI, ♭VII, I.'],
+iv:['','És la versió menor de {IV}. Fa un gir nostàlgic molt bonic abans de tornar a {I}.','Subdominant menor: el ♭6 baixa mig to fins a la cinquena de I.'],
+bVII:['','És major i relaxat, molt de rock. Torna a {I} sense gaire tensió.','Subtònica. En la cadència ♭VII, I no hi ha sensible.'],
+iid:['','És disminuït i fosc. Va bé de pas cap a {V}.','Subdominant menor. En menor forma la cadència ii, V, i.']},
+m:{i:['casa','És casa: la cançó hi descansa, i sovint hi comença i hi acaba.','Tònica. Amb 7a porta la sèptima major de l\'escala harmònica.'],
+III:['','És augmentat: sona estrany i suspès, com un somni.','La cinquena augmentada és la sensible de la tonalitat.'],
+iv:['viatge','Fa avançar la cançó i manté el color fosc.','Subdominant.'],
+VI:['viatge','És major: hi entra una mica de llum.','Submediant. Comparteix dues notes amb i.'],
+V:['tensió','Crea tensió i demana tornar a {i}.','Dominant major, gràcies a la sensible de l\'escala harmònica.'],
+vii:['tensió','És disminuït i molt tens. Vol pujar mig to fins a {i}.','Acord de sensible. Les seves tres notes són dins de V7.'],
+ii:['','És disminuït i fosc. Prepara {V}.','Subdominant. Forma la cadència ii, V, i.'],
+bII:['','És el napolità: un acord major mig to per sobre de casa, molt dramàtic. La nota greu no és la que li dona nom, sinó la que va després de la barra.','♭II en primera inversió (♭II6).']}};
+const NEXT={M:{I:['IV','V','vi'],vi:['IV','ii','V'],IV:['V','I','ii'],ii:['V','IV'],V:['I','vi','IV'],iii:['vi','IV']},m:{i:['iv','VI','V'],iv:['V','i'],VI:['iv','V'],V:['i','VI']}};
+const nameOf=(m,id)=>chord(m,id,0).name;
+const fill=(t,m)=>t.replace(/\{(\w+)\}/g,(_,id)=>nameOf(m,id));
+function why(m,id){
+ const z=def(m,id)[1];let w=WHY[m][id];
+ if(!w&&m==='M')w=['','Fa de tensió cap a {x}, igual que {V} en fa cap a {I}. No és de la tonalitat, i per això sorprèn.','Dominant secundària.'];
+ if(!w)w=['',z==='dom'?'És un disminuït de pas. Els quatre d\'aquesta fila tenen les mateixes notes: tria el que et vagi millor per al baix.':'És un disminuït de pas. Els quatre d\'aquesta fila tenen les mateixes notes: tria el que et vagi millor per al baix.',z==='dom'?'Inversió del vii°7 de V.':'Inversió del vii°7 de iv i de ♭VI.'];
+ const plain=T(w[1]).replace('{x}',`{${id.slice(2)}}`);
+ return fill(L()===3?`${T('Grau {0}.',def(m,id)[3])} ${T(w[2])} ${plain}`:plain,m);
+}
+const ICO='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1l12 7-12 7z"/></svg>';
+const listen=(d,names)=>`<button class="listen" data-demo="${d}">${ICO}<span>${T('Escolta: {0}',names.join(', '))}</span></button>`;
+const visible=m=>MAP[m].filter(d=>L()>1||NEXT[m][d[0]]);
+const DOWN='M8 3v21M2.500 18.500L8 24l5.500-5.500',UP='M8 25V4M2.500 9.500L8 4l5.500 5.500',BOTH='M8 4v20M3 9l5-5 5 5M3 19l5 5 5-5';
+function map(){
+ const m=S.mode,easy=L()===1,solo=easy||S.step===2,vis=visible(m),active=S.cur.m===m,nx=active&&!solo?next(m,S.cur.id):MAP[m].map(d=>d[0]),z=active?def(m,S.cur.id)[1]:'';
+ const zone=k=>{const t=TXT[m][k];
+ return`<div class="zone ${k}"><button class="zh" data-zone="${k}" aria-haspopup="dialog"><b>${T(t[0])}</b><em>${T('Què és?')}</em><span>${solo?'':T(t[1])}</span></button><div class="row" ${easy?`style="grid-template-columns:repeat(${vis.length},minmax(0,1fr))"`:''}>${vis.filter(d=>d[1]===k).map((d,i)=>{const c=chord(m,d[0],S.sev),sel=active&&d[0]===S.cur.id;
+  return`<button class="tile ${sel?'sel':nx.includes(d[0])?'':'off'}" data-id="${d[0]}" style="grid-column:${easy?i+1:d[2]}" aria-pressed="${sel}" aria-label="${c.name}, ${easy?T(WHY[m][d[0]][0]):d[3]}"><i>${easy?T(WHY[m][d[0]][0]):d[3]}</i><strong>${show(c.root)}</strong><small>${c.short}</small></button>`}).join('')}</div></div>`};
+ const arr=(cols,p,on)=>`<div class="arrows row" aria-hidden="true">${cols.map(c=>`<svg viewBox="0 0 16 28" style="grid-column:${c}" class="${on(c)?'on':''}"><path d="${p}"/></svg>`).join('')}</div>`;
+ const col=active?def(m,S.cur.id)[2]:0;
+ const a1=m==='M'?arr([1,2,3,4,5,6],DOWN,c=>z==='dom'&&c===col):arr([5],DOWN,()=>z==='dom');
+ const a2=m==='M'?arr([1,3,5],BOTH,c=>z==='mod'||(z==='main'&&c===col)):arr([3,4],UP,()=>z==='mod');
+ $('map').className=(S.lat?'lat ':'')+(easy?'easy':'');$('map').innerHTML=solo?zone('main'):zone('dom')+a1+zone('main')+a2+zone('mod');
+}
+/* ---------- does the progression fit? ---------- */
+// the key most chords were picked in; ties go to the first chord
+function songKey(){const n={};S.song.forEach(i=>{const h=i.m+i.k;n[h]=(n[h]||0)+1});const h=Object.keys(n).sort((a,b)=>n[b]-n[a])[0];return{m:h[0],k:+h.slice(1)}}
+// where a chord sits on the map of that key: {id, zone}; zone 'nat' = natural minor, 'out' = not there
+function place(it,key){
+ if(it.m===key.m&&it.k===key.k)return{id:it.id,zone:def(it.m,it.id)[1]};
+ const c=chord(it.m,it.id,it.s,it.k),d=[...MAP[key.m]].sort((a,b)=>(b[1]==='main')-(a[1]==='main')).find(d=>[0,1].some(s=>{const x=chord(key.m,d[0],s,key.k);return x.q===c.q&&x.pcs[0]===c.pcs[0]}));
+ if(d)return{id:d[0],zone:d[1]};
+ const nat=KM[key.k],sc=[0,2,4,5,7,9,11].map(x=>mod(pcOf(nat)+x,12));
+ return{zone:key.m==='m'&&c.pcs.every(p=>sc.includes(p))?'nat':'out'};
+}
+function judge(){
+ const n=S.song.length;if(n<2)return{links:[]};
+ const key=songKey(),m=key.m,ch=(id)=>chord(m,id,0,key.k),nm=S.song.map(i=>chord(i.m,i.id,i.s,i.k)),pl=S.song.map(i=>place(i,key)),kn=show((m==='M'?KM:Km)[key.k])+' '+T(m==='M'?'major':'menor');
+ const list=ids=>{const a=ids.map(id=>ch(id).name);return a.length>1?a.slice(0,-1).join(', ')+' '+T('o')+' '+a[a.length-1]:a[0]},inn=z=>z==='main'||z==='nat';
+ const one=(i,j)=>{
+  const a=pl[i],b=pl[j],A=nm[i].name,B=nm[j].name,ok=(st,t,...x)=>({st,i,j,A,B,t:T(t,...x)});
+  if(A===B)return ok('ok','L\'acord es repeteix.');
+  if(b.zone==='out'||a.zone==='out')return ok('odd','{0} no surt al mapa de {1}: sona com si canviessis de tonalitat.',b.zone==='out'?B:A,kn);
+  if(inn(a.zone)&&inn(b.zone))return ok('ok','{0} i {1} són de la mateixa família.',A,B);
+  const bid=b.id==='V/I'?'V':b.id,nx=a.id?next(m,a.id):MAP[m].filter(d=>d[1]==='dom').map(d=>d[0]);
+  // a dominant may also lead to another chord on the root it points to (A7 to D7), and V7 to the relative minor
+  const fits=nx.includes(b.id)||nx.includes(bid)||(m==='M'&&a.zone==='dom'&&(ch(a.id.slice(2)).pcs[0]===nm[j].pcs[0]||(a.id==='V/I'&&b.id==='vi')));
+  if(fits)return inn(a.zone)?ok('col','{0} ve de fora i hi posa color.',B):inn(b.zone)?a.zone==='dom'||m==='m'?ok('col','{0} crea tensió i {1} la resol.',A,B):ok('col','{0} ve de fora, i {1} torna a la família.',A,B):ok('col','Tots dos venen de fora, però encadenen bé.');
+  if(inn(a.zone))return ok('odd','A {0} s\'hi sol arribar des de {1}, i aquí ve de {2}.',B,list(m==='M'?['I','IV','V']:['i','iv','V']),A);
+  return ok('odd','Després de {0} s\'espera {1}, i aquí ve {2}.',A,list(m==='M'?(a.zone==='dom'?[a.id.slice(2)]:['I','IV','V']):a.zone==='dom'?['V']:['iv','VI']),B);
+ };
+ const links=S.song.map((_,i)=>i<n-1?one(i,i+1):n>2?one(i,0):null).filter(Boolean),odd=links.filter(x=>x.st==='odd').length;
+ const h=m==='M'?'I':'i';
+ return{links,odd,kn,home:pl.some(p=>p.id===h)?'':ch(h).name,st:odd?'odd':links.some(x=>x.st==='col')?'col':'ok'};
+}
+const vtext=j=>j.st==='ok'?T('Encaixa bé'):j.st==='col'?T('Encaixa amb color'):j.odd===1?T('Hi ha 1 salt rar'):T('Hi ha {0} salts rars',j.odd);
+const verdict=j=>`<button class="vd ${j.st}" id="verdict" aria-haspopup="dialog">${link(j.st)}${vtext(j)}<u>${T('Per què?')}</u></button>`;
+function explain(){
+ const j=judge(),n=S.song.length;
+ openInfo(T('Com encaixa la teva roda'),`<p><b>${vtext(j)}.</b> ${T({ok:'Tots els acords són de la família de {0} i es poden combinar sense por.',col:'Hi ha acords de fora de la família de {0}, però entren i surten bé. Per això hi donen color.',odd:'Algun canvi no és el que l\'oïda espera en {0}. Rar no vol dir malament: si t\'agrada com sona, deixa\'l.'}[j.st],j.kn)}</p>${j.home?`<p>${T('No hi surt {0}, que és casa. La roda quedarà oberta, com sense acabar.',j.home)}</p>`:''}<ul class="links">${j.links.map(x=>`<li>${link(x.st)}<b>${x.A} → ${x.B}${x.i===n-1?` (${T('en tornar a començar')})`:''}</b><span>${x.t}</span></li>`).join('')}</ul>`);
+}
+// explanation of one row of the map
+function zoneInfo(k){
+ const m=S.mode,t=TXT[m][k];
+ openInfo(T(t[0]),`<p>${T(t[2])}${L()===1?' '+T('<b>Casa</b> és repòs, <b>viatge</b> se\'n va i <b>tensió</b> vol tornar a casa.'):''}</p>${L()===3?`<p>${T(t[3])}</p>`:''}${listen(m+':'+t[4],t[4].split(' ').map(id=>chord(m,id,0).name))}${k==='main'?`<div class="more"><button class="btn" data-open="whyc">${T('Per què aquests acords?')}</button><button class="btn" data-open="orb">${T('El sistema solar dels acords')}</button></div>`:''}`);
+}
+let whyText='';
+const curItem=()=>S.song[S.at],curSev=()=>curItem()?curItem().s:S.sev,curV=()=>curItem()?(curItem().v[S.inst]||0):S.v;
+function detail(){
+ const c=chord(S.cur.m,S.cur.id,curSev()),l=voicings(c),v=curV()%l.length;
+ $('name').textContent=c.name;$('notes').textContent=T('Notes: {0}',c.notes.map(show).join('  '));
+ const st=Q[c.q][0];$('dist').textContent=L()===1||c.q==='inv'?'':T('Distàncies: {0} semitons',st.slice(1).map((x,i)=>x-st[i]).join(' + '));
+ $('card').className='card '+(S.inst==='piano'?'piano':'');
+ $('dia').innerHTML=S.inst==='piano'?pianoSvg(l[v],c):fretSvg(l[v],c);
+ $('vlabel').textContent=T('{0} de {1}',v+1,l.length);
+ const z=c.zone,m=S.cur.m,n=id=>chord(m,id,S.sev).name;
+ $('whyb').firstChild.textContent=T('Què fa {0}?',c.name);
+ if(m!==S.mode){whyText=T('Forma part de la família de {0}: només fa servir notes de la tonalitat.',$('basename').textContent);$('hint').textContent='';return}
+ whyText=why(m,S.cur.id);
+ const nxt=L()===1&&NEXT[m][S.cur.id];
+ if(nxt){const a=nxt.map(n);$('hint').textContent=T('Prova després: {0} o {1}.',a.slice(0,-1).join(', '),a[a.length-1]);return}
+ $('hint').textContent=m==='M'?(z==='dom'?T('Resol-lo a {0}.',n(S.cur.id.slice(2))):z==='mod'?T('Combina\'l amb altres acords d\'intercanvi modal o torna a {0}, {1} o {2}.',n('I'),n('IV'),n('V')):['I','IV','V'].includes(S.cur.id)?T('Des d\'aquí pots anar a qualsevol acord del mapa.'):T('Des d\'aquí pots anar a qualsevol acord principal o dominant secundària.'))
+ :(z==='dom'?T('Resol-lo a {0}.',n('V')):z==='mod'?T('Resol-lo a {0} o {1}.',n('iv'),n('VI')):T('Des d\'aquí pots anar a qualsevol acord del mapa.'));
+}
+const beats=b=>b===1?T('1 temps'):T('{0} temps',b);
+const LINK={ok:'M2 10h16',col:'M2 10h16',odd:'M2 10l4-5 4 10 4-10 4 5'},BACK='M16 5v5H4m0 0l4-4m-4 4l4 4';
+const link=(st,loop)=>`<svg class="lk ${st}" viewBox="0 0 20 20" aria-hidden="true"><path d="${loop?BACK:LINK[st]}"/></svg>`;
+function song(){
+ const last=S.step===5,n=S.song.length,ln=judge().links,big=it=>{const c=chord(it.m,it.id,it.s,it.k),l=voicings(c),f=l[((it.v||{})[S.inst]||0)%l.length];return S.inst==='piano'?pianoSvg(f,c):fretSvg(f,c)};
+ const html=S.song.map((it,i)=>{const c=chord(it.m,it.id,it.s,it.k),x=ln[i],odd=ln[(i+n-1)%n]?.st==='odd';return`<li><button class="chip z-${c.zone} ${i===S.at?'sel':''} ${playing&&!demo&&i===nowI?'now':''}" data-i="${i}" aria-pressed="${i===S.at}" ${odd?`aria-label="${c.name}, ${beats(it.b)}, ${T('salt rar abans d\'aquest acord')}"`:''}>${c.name}<span>${beats(it.b)}</span>${last?big(it):''}</button>${x?link(x.st,i===n-1):''}</li>`}).join('');
+ $('song').innerHTML=last?'':html||`<li class="empty">${T('Encara és buida. Tria una idea, o toca un acord del mapa i prem «+».')}</li>`;
+ $('sheet').innerHTML=last?html:'';$('sheet').className=S.inst;
+}
+const hist=[];const mark=()=>{$('basenote').hidden=true;hist.push(JSON.stringify(S.song));if(hist.length>60)hist.shift()};
+function bar(){
+ const f=document.activeElement?.id,c=chord(S.cur.m,S.cur.id,curSev()),e=curItem();
+ const ib=(id,t,d,off)=>`<button class="btn ico" id="${id}" title="${T(t)}" aria-label="${T(t)}" ${off?'disabled':''}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg><span>${T(t)}</span></button>`,TRASH='M2.500 4.500h11M6 4.500V2.500h4v2M4 4.500l.7 9h6.600l.7-9',none=!S.song.length;
+ const st=S.step,PLAY=x=>`<button class="btn play ${x}" id="play" ${none?'disabled':''}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${playing?'M2 2h12v12H2z':'M3 1l12 7-12 7z'}"/></svg><span>${T(playing?'Para':'Toca')}</span></button>`,j=judge();
+ const backB=ib('back','Enrere','M10 3L5 8l5 5'),nextB=`<button class="btn go" id="next" ${st===3&&none?'disabled':''}>${T('Següent')}</button>`;
+ $('top').innerHTML=st===3||st===5?(j.st?verdict(j):`<p class="vnote">${none?'':T('Afegeix un altre acord i et diré si encaixen.')}</p>`)+`${ib('undo','Desfés','M5.500 3L2.500 6l3 3M2.500 6h7a3.500 3.500 0 010 7H6',!hist.length)}${ib('copy','Copia','M5.500 5.500h8v8h-8zM10.500 5.500v-3h-8v8h3',none)}${ib('clear','Buida',TRASH,none)}`:'';
+ $('nav').innerHTML=backB+(st<5?nextB:'');$('headplay').innerHTML=st===5?PLAY('go'):'';
+ $('bar').innerHTML=st===4?PLAY(''):
+ e?(st===5?'':PLAY(''))+`<button class="btn" id="left" aria-label="${T('Mou a l\'esquerra')}" ${S.at?'':'disabled'}>←</button><button class="btn" id="right" aria-label="${T('Mou a la dreta')}" ${S.at<S.song.length-1?'':'disabled'}>→</button><button class="btn" id="beat" aria-label="${T('Canvia la durada, ara {0}',beats(e.b))}">${T('{0} t.',e.b)}</button>${ib('del','Treu',TRASH)}<button class="btn add" id="done">${T('Fet')}</button>`
+ :st===5?'':PLAY('')+`<button class="btn add" id="add" aria-label="${T('Afegeix {0} a la cançó',c.name)}">+ <span>${T('Afegeix')} </span>${show(c.root)+c.short}</button>`;
+
+ $('bar').className='bar'+(e?' editing':'');$('tip').textContent='';
+ if(f&&$(f))$(f).focus({preventScroll:true});
+ const names=S.song.map(i=>chord(i.m,i.id,i.s,i.k).name).join('  ');
+ document.querySelectorAll('.madd').forEach(b=>b.textContent='+ '+T('Afegeix')+' '+chord(S.cur.m,S.cur.id,S.sev).name);
+ document.querySelectorAll('.msong').forEach(p=>{p.textContent=names?T('La teva cançó: {0}',names):'';p.scrollLeft=1e6});
+}
+const EASY={M:[['I V vi IV','La clàssica del pop'],['I IV V I','Tres acords i llestos'],['vi IV I V','Comença trista i s\'obre'],['I vi IV V','Balada dels anys cinquanta']],m:[['i iv V i','Fosca i senzilla'],['i VI iv V','Balada trista'],['i VI V i','Dramàtica'],['i iv VI V','Va creixent']]};
+const ideaSet=()=>L()===1?EASY:IDEAS;
+const IDEAS={M:[['I V vi IV','La clàssica del pop'],['vi IV V I','Només acords principals'],['I V/IV IV V','Amb dominant secundària'],['IV V bVII I','Amb intercanvi modal'],['I V/IV IV bVI','Amb tots dos colors'],['ii V I vi','Aire de jazz']],
+m:[['i vii VI V','Només acords principals'],['iv V i #iii','Amb disminuït secundari'],['i VI bII V','Amb acord napolità'],['i bII #iv V','Napolità i disminuït']]};
+function ideas(){const now=S.song.map(i=>i.m+i.k+i.id).join(' ');$('ideas').innerHTML=ideaSet()[S.mode].map(([p,t],i)=>`<button data-i="${i}" aria-pressed="${now===p.split(' ').map(id=>S.mode+S.k+id).join(' ')}"><b>${p.split(' ').map(id=>chord(S.mode,id,S.sev).name).join(' ')}</b><span>${T(t)}</span></button>`).join('')}
+const DIC=[[1,'Acord','Són tres notes o més que sonen alhora. La nota que li dona nom es diu fonamental, i als dibuixos la veuràs en corall (al piano, dins d\'un cercle blanc).',''],
+[1,'Tonalitat','És la família de notes de la cançó, i té una nota que fa de casa. Si et queda massa aguda o massa greu per cantar, canvia la nota principal a dalt i tota la cançó es mou.',''],
+[1,'Acord major','Sona obert i alegre. S\'escriu només amb el nom de la nota.','maj'],
+[1,'Acord menor','Sona més trist o íntim. S\'escriu amb una «m». Només canvia una nota respecte del major, mig to més avall.','maj,min'],
+[2,'Acord disminuït (dim)','Sona inestable i tens, i gairebé sempre va de pas cap a un altre acord. És un acord menor amb la cinquena mig to més avall.','min,dim'],
+[2,'Acord augmentat (aug)','Sona suspès i estrany. És un acord major amb la cinquena mig to més amunt.','maj,aug'],
+[2,'Sèptima (7, maj7, m7)','És una quarta nota afegida a l\'acord. El 7 hi posa tensió, el maj7 el fa dolç i el m7 suavitza el menor.','7,maj7,m7'],
+[2,'Graus (I, ii, V...)','Els números romans diuen quin lloc ocupa l\'acord dins la tonalitat. En majúscula és major o augmentat, i en minúscula és menor o disminuït. Així una progressió serveix per a qualsevol tonalitat.',''],
+[2,'V/ii, V/V...','Es llegeix «cinquè de». V/ii és l\'acord que crea tensió cap a ii.',''],
+[3,'m7♭5 i dim7','El m7♭5, o semidisminuït, porta sèptima menor. El dim7 porta sèptima disminuïda i divideix l\'octava en quatre parts iguals.','m7b5,dim7'],
+[3,'Acord amb barra (B♭/D)','La nota de després de la barra va al baix. Aquí és la tercera de l\'acord, és a dir, primera inversió. A l\'ukelele la nota greu pot canviar segons la posició.','maj,inv']];
+function dic(){const op=[...document.querySelectorAll('.dic details[open]')].map(e=>e.dataset.t);
+ $('dic').innerHTML=DIC.filter(d=>d[0]<=L()).map(d=>`<details data-t="${d[1]}" ${op.includes(d[1])?'open':''}><summary>${T(d[1])}</summary><p>${T(d[2])}</p>${d[3]?listen('q:'+d[3],d[3].split(',').map(q=>q==='inv'?raw(q).name+'/'+show(spell(tonic(S.mode),2,4)):raw(q).name)):''}</details>`).join('')}
+/* ---------- why these chords: scale, one yes one no, distances ---------- */
+const DEG={M:['I','ii','iii','IV','V','vi','vii'],m:['i','ii','III','iv','V','VI','vii']},NUM={M:['I','ii','iii','IV','V','vi','vii°'],m:['i','ii°','♭III+','iv','V','♭VI','♯vii°']};
+let built=0; // degree the chord is being built on
+const scale=()=>DEG[S.mode].map(id=>def(S.mode,id)[5]),mainChord=i=>chord(S.mode,DEG[S.mode][i],0);
+const noteAt=i=>{const b=60+tonicPc()-(tonicPc()>6?12:0);return b+scale()[i%7]+12*Math.floor(i/7)};
+function whyChords(){
+ if(S.cur.m===S.mode&&def(S.mode,S.cur.id)[1]==='main')built=DEG[S.mode].indexOf(S.cur.id); // follow the chord picked on the map
+ const key=$('basename').textContent,sc=[...scale(),12],nm=i=>show(mainChord(i%7).root),c=mainChord(built),W=26,X=x=>16+x*W;
+ $('w1').textContent=T('De les dotze notes que hi ha, una cançó en {0} en fa servir set. Són l\'escala, i sempre segueixen la mateixa recepta de distàncies.',key);
+ $('w1b').textContent=T('Un semitò (½) és la distància més petita: un trast a la guitarra i a l\'ukelele, o la tecla del costat al piano. Un to (1) són dos semitons.')+(S.mode==='m'?' '+T('És l\'escala menor harmònica: la setena nota està apujada un semitò perquè estiri més cap a casa.'):'');
+ let s=`<svg viewBox="0 0 344 82" role="img" aria-label="${T('Escala de {0}: {1}',key,[0,1,2,3,4,5,6].map(nm).join(' '))}" font-family="system-ui,sans-serif" text-anchor="middle"><path d="M${X(0)} 36H${X(12)}" stroke="var(--gray-8)" stroke-width="2"/>`;
+ for(let x=0;x<=12;x++)if(!sc.includes(x))s+=`<circle cx="${X(x)}" cy="36" r="4" fill="var(--gray-1)" stroke="var(--gray-8)" stroke-width="1.5"/>`;
+ sc.forEach((x,i)=>{s+=`<g class="rn" data-w="${i}"><circle cx="${X(x)}" cy="36" r="8" fill="var(--accent-9)"/><text x="${X(x)}" y="18" font-size="${S.lat?11.5:15}" font-weight="700" fill="var(--gray-12)">${nm(i)}</text></g>`;
+  if(i){const p=sc[i-1],d=x-p;s+=`<path d="M${X(p)+3} 52q0 7 7 7H${X(x)-10}q7 0 7-7" fill="none" stroke="var(--accent-8)" stroke-width="1.5"/><text x="${(X(p)+X(x))/2}" y="75" font-size="13" fill="var(--accent-11)">${d===1?'½':d===2?'1':'1½'}</text>`}});
+ $('ruler').innerHTML=s+'</svg>';
+ const at=i=>[150+104*Math.sin(i*2*Math.PI/7),134-104*Math.cos(i*2*Math.PI/7)].map(v=>+v.toFixed(1)),tri=[0,2,4].map(j=>at((built+j)%7));
+ $('ring').innerHTML=`<svg viewBox="0 0 300 268" role="group" aria-label="${T('Cercle de les set notes')}" font-family="system-ui,sans-serif" text-anchor="middle"><circle cx="150" cy="134" r="104" fill="none" stroke="var(--gray-6)" stroke-width="2"/><path d="M${tri.join('L')}Z" fill="var(--accent-3)" stroke="var(--accent-9)" stroke-width="2" stroke-linejoin="round"/>`+
+  [0,1,2,3,4,5,6].map(i=>{const[x,y]=at(i),k=mod(i-built,7);return`<g class="bn ${k===0?'take root':k===2||k===4?'take':''}" data-b="${i}" role="button" tabindex="0" aria-label="${nm(i)}"><circle cx="${x}" cy="${y}" r="25"/><text x="${x}" y="${y+6}" font-size="${S.lat?15:18}">${nm(i)}</text></g>`}).join('')+'</svg>';
+ const st=Q[c.q][0],a=st[1],b=st[2]-st[1];
+ $('formula').innerHTML=c.notes.map(show).map((n,i)=>(i?`<span>${T('{0} semitons',i===1?a:b)}</span>`:'')+n).join('');
+ $('recipes').innerHTML=[['maj','4 + 3','major'],['min','3 + 4','menor'],['dim','3 + 3','disminuït'],...(S.mode==='m'?[['aug','4 + 4','augmentat']]:[])].map(([q,f,t])=>`<div class="${q===c.q?'on':''}"><span>${f}</span><span>${q===c.q?c.name+': ':''}${T(t)}</span></div>`).join('');
+ $('pbt').textContent=T('Escolta com es fa {0}',c.name);
+ $('w3').textContent=L()===3?T('En teoria se\'n diu superposar terceres: quatre semitons són una tercera major i tres són una tercera menor. Si n\'hi afegeixes una altra, obtens l\'acord amb sèptima.'):'';
+ $('w4').textContent=T('Com que hi ha set notes per començar, surten set acords. Aquests són els principals de {0}:',key);
+ $('seven7').innerHTML=DEG[S.mode].map((_,i)=>{const d=mainChord(i);return`<button data-b="${i}" aria-pressed="${i===built}" aria-label="${d.name}">${show(d.root)}<small>${d.suf||'&nbsp;'}</small></button>`}).join('');
+ $('w5').textContent=T('Per això sonen bé junts: tots estan fets de les mateixes set notes. I una melodia amb aquestes notes també hi encaixarà.')+(L()>1?'':' '+(S.mode==='M'?T('Al mapa de principiant no hi surt {0}, perquè és el més inestable.',mainChord(6).name):T('Al mapa de principiant hi surten només els quatre més fàcils de combinar.')));
+}
+/* ---------- diatonic solar system ---------- */
+// degree: [numeral, letter step, semitones, quality, id on the map if it is there, orbit, angle]; orbit = 3 - notes shared with the tonic
+const DIA={M:[['I',0,0,'maj','I',0,0],['ii',1,2,'min','ii',3,132],['iii',2,4,'min','iii',1,-18],['IV',3,5,'maj','IV',2,-130],['V',4,7,'maj','V',2,62],['vi',5,9,'min','vi',1,162],['vii°',6,11,'dim','vii',3,-48]],
+m:[['i',0,0,'min','i',0,0],['ii°',1,2,'dim','ii',3,132],['♭III',2,3,'maj','M:I',1,-18],['iv',3,5,'min','iv',2,-130],['v',4,7,'min','M:iii',2,62],['♭VI',5,8,'maj','VI',1,162],['♭VII',6,10,'maj','M:V',3,-48]]};
+function dia(i){const d=DIA[S.mode][i],root=spell(tonic(S.mode),d[1],d[2]),q=d[3];return{q,num:d[0],id:d[4],orbit:d[5],root,pcs:Q[q][0].map(x=>mod(pcOf(root)+x,12)),name:show(root)+Q[q][2]}}
+const wedgeChord=(k,q)=>{const root=(q==='maj'?KM:Km)[k];return{q,root,pcs:Q[q][0].map(x=>mod(pcOf(root)+x,12)),name:show(root)+Q[q][2]}};
+let picked=-1,foreign=null; // degree last tapped, or a chord from outside the key
+const xy=(r,a)=>[r*Math.cos(a*Math.PI/180),r*Math.sin(a*Math.PI/180)].map(v=>+(v+180).toFixed(1));
+function solarSvg(){
+ const R=[0,66,110,154],C=['#f39a1f','#0b7a70','#2b68b8','#b8323a'],M=['#f9c23c','#128f83','#3b7bcd','#cc454c'],H=['#fdeab5','#7fd0c4','#a9cdf5','#f6b0a4'];
+ let s=`<svg viewBox="0 16 360 328" role="group" aria-label="${T('Sistema solar de {0}',$('basename').textContent)}" font-family="system-ui,sans-serif" text-anchor="middle">`;
+ for(const o of[3,2,1])s+=`<circle cx="180" cy="180" r="${R[o]}" fill="var(--accent-${5-o})" stroke="var(--accent-7)" stroke-width="1.5"/>`;
+ ['','2 notes iguals','1 nota igual','cap nota igual'].forEach((t,o)=>{if(o)s+=`<text x="180" y="${180-R[o]+15}" font-size="11.500" fill="var(--accent-12)">${T(t)}</text>`});
+ DIA[S.mode].forEach((d,i)=>{const c=dia(i),o=c.orbit,[x,y]=o?xy(R[o],d[6]):[180,180],r=o?19:33;
+  s+=`<g class="pl ${picked===i?'on':''}" data-i="${i}" role="button" tabindex="0" aria-label="${c.name}, ${c.num}"><circle cx="${x}" cy="${y}" r="${r+7}" fill="transparent"/><circle class="halo" cx="${x}" cy="${y}" r="${r+4}"/>
+<circle cx="${x}" cy="${y}" r="${r}" fill="${C[o]}"/><circle cx="${x+r*.12}" cy="${y-r*.12}" r="${r*.83}" fill="${M[o]}"/><circle cx="${x+r*.55}" cy="${y-r*.55}" r="${r*.2}" fill="${H[o]}"/>`+
+  (o?`<text x="${x}" y="${y+5}" font-size="14" font-weight="700" fill="#fff">${c.num}</text><text x="${x}" y="${y+34}" font-size="15" font-weight="700" fill="var(--gray-12)" stroke="var(--accent-2)" stroke-width="3" paint-order="stroke">${c.name}</text>`
+  :`<text x="180" y="184" font-size="${S.lat?18:22}" font-weight="700" fill="var(--gray-12)">${c.name}</text><text x="180" y="200" font-size="13" font-weight="700" fill="var(--gray-12)">${c.num}</text>`)+'</g>'});
+ return s+'</svg>';
+}
+function wheelSvg(){
+ const arc=(r1,r2,a1,a2)=>{const p=[xy(r2,a1),xy(r2,a2),xy(r1,a2),xy(r1,a1)];return`M${p[0]}A${r2} ${r2} 0 0 1 ${p[1]}L${p[2]}A${r1} ${r1} 0 0 0 ${p[3]}Z`};
+ const seven=DIA[S.mode].map((_,i)=>dia(i)),wd=(c,i,path,r,a,fs)=>{const[x,y]=xy(r,a),home=i===0;
+  return`<g class="wd ${i>=0?'in':''} ${home?'home':''} ${(i>=0?picked===i:foreign&&foreign.name===c.name)?'on':''}" data-i="${i}" ${i<0?`data-k="${c.k}" data-q="${c.q}"`:'tabindex="0"'} role="button" aria-label="${c.name}${i>=0?', '+c.num:''}"><path d="${path}"/><text x="${x}" y="${y+fs*.35}" font-size="${fs}">${c.name}</text></g>`};
+ let s=`<svg viewBox="0 0 360 328" role="group" aria-label="${T('Cercle de quintes de {0}',$('basename').textContent)}" font-family="system-ui,sans-serif" text-anchor="middle">`,lit='',rest='';
+ for(let p=0;p<12;p++){const k=mod(S.k+7*p,12),a=-90+30*p;
+  for(const[q,r1,r2,fs]of[['maj',98,144,S.lat?16:20],['min',54,98,S.lat?12:14]]){
+   const w=wedgeChord(k,q),i=seven.findIndex(c=>c.q===q&&c.pcs[0]===w.pcs[0]),h=wd(i<0?{...w,k}:seven[i],i,arc(r1,r2,a-15,a+15),(r1+r2)/2+(q==='min'?3:0),a,fs);i<0?rest+=h:lit+=h}}
+ const di=seven.findIndex(c=>c.q==='dim');lit+=wd(seven[di],di,arc(146,177,-104,-76),161,-90,S.lat?13:15);
+ return s+rest+lit+(picked>=0?`<g class="wd on" pointer-events="none" aria-hidden="true"><path style="fill:none" d="${lit.split('data-i="'+picked+'"')[1].split(' d="')[1].split('"')[0]}"/></g>`:'')+`<text x="180" y="186" font-size="${S.lat?15:17}" font-weight="700" fill="var(--accent-11)">${$('basename').textContent}</text></svg>`;
+}
+function orb(){
+ $('solar').innerHTML=solarSvg();$('wheel').innerHTML=wheelSvg();
+ const sun=dia(0).name,key=$('basename').textContent;
+ $('ot1').textContent=T('«Diatònic» vol dir «de la família»: són els set acords que es fan només amb les notes de la tonalitat. Imagina\'t un sistema solar: {0} és el Sol, perquè tot gira al seu voltant, i els altres sis són els planetes.',sun);
+ $('ot2').textContent=T('Com més a prop del Sol, més notes comparteixen amb {0} i més s\'hi assemblen. Els de fora sonen més lluny de casa.',sun)+(S.mode==='M'?' '+T('{0} és especial: és a mig camí, però és el que estira més fort cap al Sol.',dia(4).name):'');
+ $('ot3').textContent=T('Cada tonalitat és un sistema solar. Al cercle, els acords del teu queden sempre junts, i els sistemes del costat són els més semblants: només els canvia una nota.');
+ $('ot4').textContent=S.mode==='m'?(L()===3?T('Aquí veus la menor natural: i, iv i v són menors, ♭III, ♭VI i ♭VII són majors, i ii és disminuït. Al mapa, V és major i vii és disminuït perquè segueix l\'escala menor harmònica, que apuja la sèptima nota.'):T('En menor, el cinquè acord ({0}) sovint es canvia per la versió major ({1}), que estira més cap a casa. És la que trobaràs al mapa.',dia(4).name,chord('m','V',0).name))
+  :L()===3?T('El patró és sempre el mateix: I, IV i V són majors, ii, iii i vi són menors, i vii és disminuït. Al cercle, cada pas a la dreta puja una quinta i cada pas a l\'esquerra la baixa.'):'';
+ const c=picked>=0&&dia(picked);
+ $('oinfo').textContent=foreign?T('{0} és d\'un altre sistema solar: té alguna nota que no és de {1}.',foreign.name,key):!c?T('Toca el Sol, un planeta o una casella del cercle per sentir-ne l\'acord.')
+  :c.orbit===0?T('{0} és el Sol. Tot surt d\'aquí i tot hi torna.',sun):c.orbit===1?T('{0} comparteix {1} notes amb {2}. És un planeta molt proper.',c.name,2,sun):c.orbit===2?T('{0} comparteix una nota amb {1}. És a mig camí.',c.name,sun):T('{0} no comparteix cap nota amb {1}. És a l\'òrbita de fora.',c.name,sun);
+}
+function pickOrb(g){
+ const i=+g.dataset.i,box=g.closest('.pl')?'solar':'wheel';let c;
+ if(i<0){foreign=c=wedgeChord(+g.dataset.k,g.dataset.q);picked=-1}else{foreign=null;picked=i;c=dia(i)}
+ hear(c,0);
+ if(i>=0){S.at=-1;S.v=0;S.cur=c.id.startsWith('M:')?{m:'M',id:c.id.slice(2)}:{m:S.mode,id:c.id};render()}else orb(); // the chord can then be added to the song
+ if(i>=0)$(box).querySelector(`[data-i="${i}"]`).focus({preventScroll:true});
+}
+// strumming patterns by style; 8 boxes are eighth notes, 16 are sixteenths. D down, U up, X muted, . rest
+const PREG=[['Fàcils',[['D...D...','Dos cops per compàs'],['D.D.D.D.','Tot avall'],['D.D.D.DU','Primer amunt'],['D.DUD.DU','Bàsic'],['DUDUDUDU','Seguit']]],
+['Pop i rock',[['D.DU.UDU','Pop i folk'],['D.D..UDU','Balada pop'],['D..U.UD.','Pop amb síncopa'],['D.DUDUDU','Rock animat'],['DDDDDDDD','Rock tot avall'],['D.D.DUDU','Final amb empenta']]],
+['Folk i country',[['D.DUD.D.','Folk tranquil'],['D.DUDUD.','Foc de camp'],['D...D.DU','Balada folk'],['D.DUD.XU','Country']]],
+['Amb cops apagats',[['D.X.D.X.','Cop apagat senzill'],['D.XUD.XU','Amb cop apagat'],['D.XU.UXU','Pop amb cop apagat'],['DUXUDUXU','Seguit amb cop apagat']]],
+['Reggae i llatí',[['.U.U.U.U','Contratemps'],['..D...D.','Reggae'],['D..U..D.','Llatí 3-3-2'],['D..UX.DU','Llatí amb cop apagat']]],
+['Havanera i rumba',[['D..UD.D.','Havanera'],['DU.UD.D.','Havanera amb síncopa'],['D..UD.D.D..UD.D.','Havanera ràpida'],['DUDUXUDU','Rumba lenta'],['D..UX.D.D..UX.D.','Rumba senzilla'],['DUDUXUDUDUDUXUDU','Rumba completa']]],
+['Ràpids, amb 16 caselles',[['D...D..U..DUD.DU','Balada lenta'],['D.DUD.DUD.DUD.DU','Galop'],['D.DU.UDUD.DU.UDU','Pop ràpid'],['D.DUX.DU.UDUX.DU','Pop amb ritme'],['D..U..D.D..U..D.','Llatí ràpid'],['..DU..DU..DU..DU','Reggae doble'],['D.DUXUDU.UDUXUDU','Funk'],['DUDUDUDUDUDUDUDU','Seguit ràpid']]]],PRE=PREG.flatMap(g=>g[1]);
+// rumba leans on the 4th and 7th stroke of each eight, not on the beat
+const RUMBA=['DUDUXUDU','D..UX.D.D..UX.D.','DUDUXUDUDUDUXUDU'];
+const SK={D:['avall','M10 3v20M4 17l6 6 6-6'],U:['amunt','M10 23V3M4 9l6-6 6 6'],X:['cop apagat','M4 7l12 12M16 7L4 19'],'.':['silenci','M8 13h4']};
+function strumBox(){
+ $('strumbox').hidden=S.inst==='piano'||S.pat!=='strum';
+ const own=!PRE.some(p=>p[0]===S.strum);
+ $('preset').innerHTML=(own?'<option value="">'+T('El meu patró')+'</option>':'')+PREG.map(g=>`<optgroup label="${T(g[0])}">${g[1].map(p=>`<option value="${p[0]}">${T(p[1])}</option>`).join('')}</optgroup>`).join('');$('preset').value=own?'':S.strum;
+ const per=S.strum.length/4; // boxes per beat
+ $('grid').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S.strum.length));
+ $('slots').innerHTML=[...S.strum].map((k,i)=>{const beat=i/per+1|0,on=i%per===0,half=i%per===per/2;return`<button class="slot ${k==='.'?'':'hit'}" data-i="${i}" aria-label="${T(on?'Temps {0}: {1}':half?'Contratemps {0}: {1}':'Semicorxera {0}: {1}',on||half?beat:i+1,T(SK[k][0]))}"><svg viewBox="0 0 20 26" aria-hidden="true"><path d="${SK[k][1]}"/></svg>${on?beat:half?T('i'):'·'}</button>`}).join('');
+}
+// main note as a pitch class (0 = C); S.k is the relative major shared by both maps
+const tonicPc=()=>mod(S.k-(S.mode==='M'?0:3),12),kOf=(t,m)=>mod(t+(m==='M'?0:3),12),keyName=t=>(S.mode==='M'?KM:Km)[kOf(t,S.mode)];
+// icons: Lucide (lucide.dev), ISC License, Copyright (c) Lucide Icons and Contributors
+const IC={"base": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "listen": "<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\"/><path d=\"M16 9a5 5 0 0 1 0 6\"/><path d=\"M19.364 18.364a9 9 0 0 0 0-12.728\"/>", "idea": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/>", "rhythm": "<path d=\"M12 11.4V9.1\"/><path d=\"m12 17 6.59-6.59\"/><path d=\"m15.05 5.7-.218-.691a3 3 0 0 0-5.663 0L4.418 19.695A1 1 0 0 0 5.37 21h13.253a1 1 0 0 0 .951-1.31L18.45 16.2\"/><circle cx=\"20\" cy=\"9\" r=\"2\"/>", "song": "<path d=\"M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/><circle cx=\"6\" cy=\"19\" r=\"3\"/>", "learn": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/><path d=\"M22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>", "change": "<path d=\"m18 14 4 4-4 4\"/><path d=\"m18 2 4 4-4 4\"/><path d=\"M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22\"/><path d=\"M2 6h1.972a4 4 0 0 1 3.6 2.2\"/><path d=\"M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45\"/>"},ic=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`,STEPS=[['base','Base'],['listen','Acords'],['idea','Idea'],['rhythm','Ritme'],['song','Cançó']];
+const HEAD={2:['Escolta els acords principals','Toca\'ls un per un. A sota veuràs com es fa cadascun i quin paper té.'],3:['Tria una idea d\'acords','Comença amb una d\'aquestes rodes i canvia-la al teu gust, o fes-ne una de zero amb el mapa.'],
+4:['Tria el ritme','Prem «Toca» i ves provant ritmes mentre sona la teva roda.'],5:['Escolta i retoca la cançó','Toca un acord per canviar-lo, moure\'l, allargar-lo o treure\'l.']};
+function go(n){
+ if(n===S.step||(n>3&&!S.song.length))return;
+ if(n<3||demo)stop();
+ if(n===1)S.back=S.used?S.step:0;
+ S.step=n;S.at=-1;S.v=0;$('basenote').hidden=true;
+ if(n===2&&(S.cur.m!==S.mode||def(S.mode,S.cur.id)[1]!=='main'))S.cur={m:S.mode,id:S.mode==='M'?'I':'i'};
+ render();scrollTo(0,0);(n===1?$('key').querySelector('[aria-pressed=true]'):$('stept')).focus({preventScroll:true});
+}
+function controls(){
+ translate();
+ strumBox();
+ $('sevrow').parentNode.hidden=L()===1;
+ for(const[g,v]of[['inst',S.inst],['mode',S.mode],['sev',curSev()],['pat',S.pat],['level',L()]])$(g).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(+v===v?+v:v)));
+ $('key').innerHTML=SH.map((_,t)=>{const n=keyName(t);return`<button data-t="${t}" aria-pressed="${t===tonicPc()}">${show(n)}</button>`}).join('');
+ const st=S.step,e=curItem();document.body.className='s'+st;
+ document.querySelectorAll('[data-s]').forEach(x=>x.hidden=!x.dataset.s.includes(st));
+ $('base').hidden=st!==1;$('dock').hidden=st<3;$('mapbox').hidden=$('detail').hidden=!(st===2||st===3||(st===5&&e));
+ $('steps').innerHTML=STEPS.map(([k,t],i)=>`<li class="${i+1<st?'past':''}"><button data-n="${i+1}" ${i+1===st?'aria-current="step"':''} ${i>2&&!S.song.length?'disabled':''}><i>${ic(k)}</i><span><u>${i+1}. </u>${T(t)}</span></button></li>`).join('');
+ const h=HEAD[st];if(h){$('stept').innerHTML=ic(STEPS[st-1][0])+`<span>${T(h[0])}</span>`;$('stepl').textContent=T(h[1])}
+ $('maph').hidden=!(st===3||(st===5&&e));$('maph').innerHTML=ic('change')+`<span>${e?T('Canvia {0} per un altre acord',chord(e.m,e.id,e.s,e.k).name):T('Canvia-la o fes-la de zero')}</span>`;
+ $('start').textContent=T(S.back?'Fet':'Comença a compondre');
+ $('sumlevel').textContent=T(['Nivell principiant','Nivell intermedi','Nivell avançat'][L()-1]);
+ $('sumname').textContent=$('basename').textContent=show(tonic(S.mode))+' '+T(S.mode==='M'?'major':'menor');
+ $('bpm').value=S.bpm;$('bpmv').textContent=S.bpm+' bpm';
+}
+function render(){controls();map();detail();song();bar();ideas();whyChords();orb();dic();save()}
+/* ---------- events ---------- */
+const seg=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b){fn(b.dataset.v);render()}});
+function setLevel(l){stop();S.lvl=l;if(l===1)S.sev=0;if(!curItem()&&!visible(S.cur.m).some(d=>d[0]===S.cur.id))S.cur={m:S.mode,id:S.mode==='M'?'I':'i'};S.v=0;render()}
+$('level').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLevel(+b.dataset.v)});
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('.listen');if(!b)return;
+ const i=b.dataset.demo.indexOf(':'),k=b.dataset.demo.slice(0,i),v=b.dataset.demo.slice(i+1);
+ play(k==='q'?v.split(',').map(q=>({c:raw(q),b:2})):v.split(' ').map(id=>({m:k,id,s:0,b:2})))});
+const setStrum=v=>{S.strum=v;strumBox();save()};
+$('preset').addEventListener('change',e=>{if(e.target.value)setStrum(e.target.value)});
+const stepPre=d=>{const i=PRE.findIndex(p=>p[0]===S.strum);setStrum(PRE[i<0?0:mod(i+d,PRE.length)][0])};
+$('pprev').addEventListener('click',()=>stepPre(-1));$('pnext').addEventListener('click',()=>stepPre(1));
+$('grid').addEventListener('click',e=>{const n=+e.target.closest('button')?.dataset.v;if(!n||n===S.strum.length)return;setStrum(n===16?[...S.strum].map(k=>k+'.').join(''):[...S.strum].filter((_,i)=>i%2===0).join(''))});
+$('wipe').addEventListener('click',()=>setStrum('.'.repeat(S.strum.length)));
+$('slots').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b)return;const i=+b.dataset.i,o=i%2?'.UDX':'.DUX',k=o[(o.indexOf(S.strum[i])+1)%4];
+ setStrum(S.strum.slice(0,i)+k+S.strum.slice(i+1));$('slots').children[i].focus({preventScroll:true});
+ if(!playing&&k!=='.'){audio();hush();const c=chord(S.cur.m,S.cur.id,curSev()),l=voicings(c);stroke(k,midi(l[curV()%l.length]),ac.currentTime+.03,i%4===0,1.2)}});
+const again=()=>{if(!playing)hear(chord(S.cur.m,S.cur.id,curSev()),curV())};
+seg('inst',v=>{S.inst=v;S.v=0;again()});
+const pickBuild=(b,inside)=>{const i=+b.dataset.b;S.at=-1;S.v=0;built=i;S.cur={m:S.mode,id:DEG[S.mode][i]};picked=-1;foreign=null;again();render();$(inside).querySelector(`[data-b="${i}"]`).focus({preventScroll:true})};
+for(const id of['ring','seven7']){$(id).addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b)pickBuild(b,id)})}
+$('ring').addEventListener('keydown',e=>{const b=e.target.closest('[data-b]');if(b&&(e.key==='Enter'||e.code==='Space')){e.preventDefault();e.stopPropagation();pickBuild(b,'ring')}});
+$('playscale').addEventListener('click',e=>{e.stopPropagation();play([0,1,2,3,4,5,6,7].map(i=>({c:mainChord(0),n:[noteAt(i)],b:1,w:i%7})))});
+$('playbuild').addEventListener('click',e=>{e.stopPropagation();const c=mainChord(built);play([...[0,2,4].map(j=>({c,n:[noteAt(built+j)],b:1,w:(built+j)%7})),{c,b:3,w:built}])});
+$('orb').addEventListener('click',e=>{const g=e.target.closest('[data-i]');if(g)pickOrb(g)});
+$('orb').addEventListener('keydown',e=>{const g=e.target.closest('[data-i]');if(g&&(e.key==='Enter'||e.code==='Space')){e.preventDefault();e.stopPropagation();pickOrb(g)}});
+$('seven').addEventListener('click',e=>{e.stopPropagation();play([0,1,2,3,4,5,6,0].map(i=>({c:dia(i),b:1.5,o:i})))});
+/* dialogs */
+const dlgs=[...document.querySelectorAll('dialog')];
+function openDlg(id){dlgs.forEach(d=>d.open&&d.close());if(demo)stop();$(id).showModal();$(id).querySelector('.mb').scrollTop=0}
+function openInfo(title,html){$('infot').textContent=title;$('infob').innerHTML=html;openDlg('info')}
+dlgs.forEach(d=>{d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()});d.addEventListener('close',()=>{if(demo)stop()})});
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openDlg(b.dataset.open);
+ if(e.target.closest('.madd')){S.at=-1;ACT.add()}});
+$('whyb').addEventListener('click',e=>{e.stopPropagation();const c=chord(S.cur.m,S.cur.id,curSev()),h=$('hint').textContent,d=$('dist').textContent;
+ openInfo(c.name,`<p>${whyText}</p>${h?`<p><b>${h}</b></p>`:''}<p>${$('notes').textContent}${d?'. '+d:''}</p>${S.cur.m===S.mode?listen(S.cur.m+':'+S.cur.id,[c.name]):''}`)});
+$('ui').addEventListener('change',e=>{S.ui=e.target.value;render()});
+$('start').addEventListener('click',()=>{S.used=1;S.lvl=L();go(S.back||2)});
+$('modify').addEventListener('click',()=>go(1));
+$('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.used=1;go(+b.dataset.n)}});
+$('playmain').addEventListener('click',e=>{e.stopPropagation();play(visible(S.mode).filter(d=>d[1]==='main').map(d=>({m:S.mode,id:d[0],s:S.sev,b:2})))});
+const home=()=>{built=0;picked=-1;foreign=null;S.at=-1;S.v=0;S.cur={m:S.mode,id:S.mode==='M'?'I':'i'}};
+seg('mode',v=>{if(v===S.mode)return;stop();const t=tonicPc();S.mode=v;S.k=kOf(t,v);home();
+ $('basenote').hidden=!S.song.length;again()});
+seg('sev',v=>{S.sev=+v;if(curItem()){mark();curItem().s=+v;curItem().v={}}S.v=0;again()});
+seg('pat',v=>S.pat=v);$('lat').addEventListener('change',e=>{S.lat=+e.target.value;render()});
+$('key').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=kOf(+b.dataset.t,S.mode),d=k-S.k,up=l=>l.map(i=>({...i,k:mod(i.k+d,12)}));
+ S.k=k;S.song=up(S.song);hist.forEach((h,i)=>hist[i]=JSON.stringify(up(JSON.parse(h))));
+ home();$('basenote').hidden=true;render();again();$('key').querySelector(`[data-t="${b.dataset.t}"]`).focus({preventScroll:true})});
+$('bpm').addEventListener('input',e=>{S.bpm=+e.target.value;$('bpmv').textContent=S.bpm+' bpm';save()});
+$('map').addEventListener('click',e=>{const h=e.target.closest('.zh');if(h){zoneInfo(h.dataset.zone);return}
+ const b=e.target.closest('.tile');if(!b)return;const id=b.dataset.id;S.v=0;S.cur={m:S.mode,id};if(curItem()){mark();S.song[S.at]={...curItem(),m:S.mode,id,k:S.k,s:S.sev,v:{}}}again();edit();$('map').querySelector(`[data-id="${id}"]`).focus({preventScroll:true})});
+const step=d=>{const l=voicings(chord(S.cur.m,S.cur.id,curSev())),v=mod(curV()%l.length+d,l.length);if(curItem())curItem().v[S.inst]=v;else S.v=v;again();detail();save()};
+$('vprev').addEventListener('click',()=>step(-1));$('vnext').addEventListener('click',()=>step(1));
+for(const o of['song','sheet'])$(o).addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const i=+b.dataset.i,x=$('song').scrollLeft;
+ if(S.at===i)S.at=-1;else{S.at=i;const it=S.song[i];if(!(S.mode==='m'&&it.m==='M'&&it.k===S.k&&['I','iii','V'].includes(it.id))){S.mode=it.m;S.k=it.k}S.cur={m:it.m,id:it.id};again()}
+ render();$('song').scrollLeft=x;document.querySelector(`.chip[data-i="${i}"]`).focus({preventScroll:true});
+ if(S.step===5&&S.at>=0)$('mapbox').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+$('ideas').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stop();mark();const ids=ideaSet()[S.mode][b.dataset.i][0].split(' ');
+ S.song=ids.map(id=>({m:S.mode,id,k:S.k,s:S.sev,b:4,v:{}}));S.at=-1;S.cur={m:S.mode,id:ids[0]};S.v=0;render();play()});
+const ACT={back(){go(S.step-1)},next(){go(S.step+1)},verdict:explain,play:()=>playing?stop():play(),
+ add(){mark();S.song.push({...S.cur,k:S.k,s:S.sev,b:4,v:{[S.inst]:S.v}});render();$('song').scrollLeft=1e6},
+ done(){S.at=-1;S.v=0;render()},
+ clear(){mark();stop();S.song=[];S.at=-1;S.step>3?go3():render()},
+ undo(){if(hist.length){S.song=JSON.parse(hist.pop());S.at=-1;if(!S.song.length){stop();if(S.step>3)return go3()}render()}},
+ left(){move(-1)},right(){move(1)},
+ beat(){mark();const o=[1,2,3,4,8],it=curItem();it.b=o[(o.indexOf(it.b)+1)%o.length];edit()},
+ del(){mark();S.song.splice(S.at,1);S.at=-1;if(!S.song.length){stop();if(S.step>3)return go3()}render()},
+ copy(){const t=S.song.map(i=>chord(i.m,i.id,i.s,i.k).name).join(' | ');navigator.clipboard.writeText(t).then(()=>'Copiat.',()=>'No s\'ha pogut copiar.').then(t=>{$('tip').textContent=T(t)}).then(()=>setTimeout(bar,1400))}};
+const go3=()=>go(3);
+function edit(){const x=$('song').scrollLeft;render();$('song').scrollLeft=x}
+function move(d){mark();const[i]=S.song.splice(S.at,1);S.at+=d;S.song.splice(S.at,0,i);edit()}
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&ACT[b.id])ACT[b.id]()});
+addEventListener('keydown',e=>{if(e.code==='Space'&&S.step>2&&!document.querySelector('dialog[open]')&&!e.target.closest('button,select,input')){e.preventDefault();ACT.play()}});
+render();
+// installed as a desktop app from Claude: use the ChordLinks icon for its window and Dock tile
+(async()=>{const desktop=await window.claude?.use?.('desktop');if(!desktop?.app)return;
+ const png=await(await fetch('icons/icon-512.png')).blob(),rd=new FileReader();
+ rd.onload=()=>desktop.app.dock.setIcon(rd.result).catch(console.error);rd.readAsDataURL(png)})().catch(console.error);
+}
+</script></body></html>
