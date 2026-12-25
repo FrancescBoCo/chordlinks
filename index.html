@@ -113,7 +113,7 @@ input[type=range]{accent-color:var(--accent-9);width:100%;height:32px;margin:0}
 .ideas div{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:var(--space-3)}
 .ideas button,.level button{border:1px solid var(--gray-6);background:var(--color-panel-solid);border-radius:var(--radius-4);padding:var(--space-3);text-align:left}
 .ideas button:hover{border-color:var(--gray-8)}.ideas [aria-pressed=true]{background:var(--accent-4);border-color:var(--accent-9);box-shadow:inset 0 0 0 1px var(--accent-9)}.ideas button[aria-pressed=true] span{color:var(--accent-12)}
-.ideas button b{display:block;word-spacing:.35em}.ideas button span{color:var(--gray-11);font-size:var(--font-size-2)}
+.ideas button em{display:block;font-style:normal;color:var(--gray-12);font-size:var(--font-size-2);line-height:var(--line-height-2);margin-top:var(--space-1)}.ideas button b{display:block;word-spacing:.35em}.ideas button span{color:var(--gray-11);font-size:var(--font-size-2)}
 /* Steps: one column, one thing at a time */
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .steps li{position:relative}.steps li+li::before{content:"";position:absolute;top:23px;right:calc(50% + 24px);width:calc(100% - 48px);height:2px;background:var(--gray-6)}.steps li.past+li::before{background:var(--accent-9)}
@@ -272,7 +272,7 @@ h3{font-size:var(--font-size-2);line-height:var(--line-height-2);margin-bottom:v
 <section class="learn" data-s="2"><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg><span>Aprèn mentre compons</span></h2><div><button data-open="whyc"><b>Per què aquests acords?</b><span>Com surten de l'escala, en tres passos</span></button><button data-open="orb"><b>El sistema solar dels acords</b><span>Quins són a prop de casa i quins són lluny</span></button><button data-open="dicm"><b>Diccionari</b><span>Què vol dir cada paraula, amb exemples per escoltar</span></button></div></section>
 <dialog class="wide" id="whyc" aria-labelledby="t1"><div class="mh"><h2 id="t1">Per què aquests acords?</h2><button class="x" data-close aria-label="Tanca"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><div class="mb"><p class="lead">Els acords principals no són una llista per memoritzar: surten sols de l'escala. Mira com es fan en tres passos.</p>
 <div class="oc"><h3>1. Tria set notes</h3><p id="w1"></p><div id="ruler"></div><p id="w1b"></p><button class="listen" id="playscale"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1l12 7-12 7z"/></svg><span>Escolta l'escala</span></button></div>
-<div class="og"><div class="oc"><h3>2. Agafa'n una sí i una no</h3><p>Comença per qualsevol nota de l'escala, salta la següent, agafa'n una, salta'n una altra i agafa'n una més. Ja tens un acord. Toca una nota del cercle per començar des d'allà.</p><div id="ring"></div></div>
+<div class="og"><div class="oc"><h3>2. Agafa'n una sí i una no</h3><p><b id="w2a"></b> <span id="w2"></span></p><div id="ring"></div></div>
 <div class="oc"><h3>3. Compta la distància</h3><p>La distància entre les tres notes decideix com sona l'acord. No ho tries tu: ho decideix l'escala.</p><div id="formula"></div><div id="recipes"></div><button class="listen" id="playbuild"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1l12 7-12 7z"/></svg><span id="pbt"></span></button><p id="w3"></p></div></div>
 <div class="oi res"><p id="w4"></p><div id="seven7"></div><p id="w5"></p></div></div><div class="mf" data-s="3 4 5"><p class="msong" role="status"></p><button class="btn add madd"></button></div></dialog>
 <dialog class="wide" id="orb" aria-labelledby="t2"><div class="mh"><h2 id="t2">El sistema solar dels acords</h2><button class="x" data-close aria-label="Tanca"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><div class="mb">
@@ -288,6 +288,26 @@ h3{font-size:var(--font-size-2);line-height:var(--line-height-2);margin-bottom:v
 const $=i=>document.getElementById(i),mod=(a,n)=>((a%n)+n)%n;
 /* ---------- languages: Catalan is the source text, TR holds [Spanish, English] ---------- */
 const TR={
+"Submediant, amb funció de tònica. És el relatiu menor.":["Submediante, con función de tónica. Es el relativo menor.","Submediant, with tonic function. It is the relative minor."],
+"Supertònica, amb funció de subdominant. Forma la cadència ii, V, I.":["Supertónica, con función de subdominante. Forma la cadencia ii, V, I.","Supertonic, with subdominant function. It forms the ii, V, I cadence."],
+"Mediant, amb una funció ambigua, més a prop de la tònica: comparteix dues notes amb I i dues amb V. La tercera nota de l'escala és la que diu si la tonalitat és major o menor.":["Mediante, con una función ambigua, más cerca de la tónica: comparte dos notas con I y dos con V. La tercera nota de la escala es la que dice si la tonalidad es mayor o menor.","Mediant, with an ambiguous function, closer to the tonic: it shares two notes with I and two with V. The third note of the scale is the one that says whether the key is major or minor."],
+"Acord de sensible, amb funció de dominant. Les seves tres notes són dins de V7.":["Acorde de sensible, con función de dominante. Sus tres notas están dentro de V7.","Leading-note chord, with dominant function. Its three notes are all in V7."],
+"Mediant, amb una funció ambigua, entre la tònica i la dominant. La cinquena augmentada és la sensible de la tonalitat.":["Mediante, con una función ambigua, entre la tónica y la dominante. La quinta aumentada es la sensible de la tonalidad.","Mediant, with an ambiguous function, between tonic and dominant. The augmented fifth is the leading note of the key."],
+"Submediant. Comparteix dues notes amb i i dues amb iv, i sovint fa de subdominant.":["Submediante. Comparte dos notas con i y dos con iv, y a menudo hace de subdominante.","Submediant. It shares two notes with i and two with iv, and often acts as subdominant."],
+"Supertònica, amb funció de subdominant. Forma la cadència ii, V, i.":["Supertónica, con función de subdominante. Forma la cadencia ii, V, i.","Supertonic, with subdominant function. It forms the ii, V, i cadence."],
+"Són la dominant (V7) de cada grau. Porten la sensible de l'acord d'arribada, que resol pujant mig to. V/I és la dominant de la mateixa tonalitat. La cançó no canvia de tonalitat: només s'hi acosta un moment.":["Son la dominante (V7) de cada grado. Llevan la sensible del acorde de llegada, que resuelve subiendo medio tono. V/I es la dominante de la propia tonalidad. La canción no cambia de tonalidad: solo se acerca un momento.","They are the dominant (V7) of each degree. They contain the leading note of the target chord, which resolves up a semitone. V/I is the dominant of the key itself. The song does not change key: it only leans that way for a moment."],
+"Venen de l'escala menor natural paral·lela, que rebaixa els graus 3, 6 i 7. El iv i el ii disminuït fan de subdominant menor. Aquí hi ha els més habituals: l'intercanvi modal també en pot agafar d'altres modes.":["Vienen de la escala menor natural paralela, que rebaja los grados 3, 6 y 7. El iv y el ii disminuido hacen de subdominante menor. Aquí están los más habituales: el intercambio modal también puede tomarlos de otros modos.","They come from the parallel natural minor scale, which lowers degrees 3, 6 and 7. The iv and the diminished ii act as minor subdominant. These are the most common ones: modal interchange can also borrow from other modes."],
+"Ara fem l'acord {0}, el de color blau fosc.":["Ahora hacemos el acorde {0}, el de color azul oscuro.","Now we are building the {0} chord, the one in dark blue."],
+"Comença per {0}, salta {1}, agafa {2}, salta {3} i agafa {4}. Ja el tens! Toca una altra nota del cercle per fer un altre acord.":["Empieza por {0}, salta {1}, coge {2}, salta {3} y coge {4}. ¡Ya lo tienes! Toca otra nota del círculo para hacer otro acorde.","Start on {0}, skip {1}, take {2}, skip {3} and take {4}. That is it! Tap another note on the circle to build another chord."],
+"Tots quatre són de la mateixa família, i per això sempre encaixen.":["Los cuatro son de la misma familia, y por eso siempre encajan.","All four belong to the same family, so they always fit."],
+"També són tots principals. La fan servir moltes cançons.":["También son todos principales. La usan muchas canciones.","These are all main chords too. Many songs use it."],
+"També són tots principals: {ii} prepara {V}, i {V} torna a {I}, que és casa.":["También son todos principales: {ii} prepara {V}, y {V} vuelve a {I}, que es casa.","These are all main chords too: {ii} sets up {V}, and {V} goes back to {I}, which is home."],
+"{V/IV} té una nota de fora que empeny cap a {IV}.":["{V/IV} tiene una nota de fuera que empuja hacia {IV}.","{V/IV} has an outside note that pushes towards {IV}."],
+"{bVII} és un acord manllevat de la tonalitat menor, i sorprèn abans de tornar a casa.":["{bVII} es un acorde prestado de la tonalidad menor, y sorprende antes de volver a casa.","{bVII} is borrowed from the minor key, a surprise before going back home."],
+"{V/IV} empeny cap a {IV}, i {bVI} és manllevat de la tonalitat menor.":["{V/IV} empuja hacia {IV}, y {bVI} es prestado de la tonalidad menor.","{V/IV} pushes towards {IV}, and {bVI} is borrowed from the minor key."],
+"{#iii} és un acord de pas que empeny cap a {iv} quan la roda torna a començar.":["{#iii} es un acorde de paso que empuja hacia {iv} cuando la rueda vuelve a empezar.","{#iii} is a passing chord that pushes towards {iv} when the loop starts again."],
+"{bII} és un acord major molt dramàtic, que porta cap a {V}.":["{bII} es un acorde mayor muy dramático, que lleva hacia {V}.","{bII} is a very dramatic major chord that leads to {V}."],
+"{bII} i {#iv} venen de fora, i tots dos porten cap a {V}.":["{bII} y {#iv} vienen de fuera, y los dos llevan hacia {V}.","{bII} and {#iv} come from outside, and both lead to {V}."],
 "Havanera i rumba":["Habanera y rumba","Habanera and rumba"],
 "Havanera":["Habanera","Habanera"],
 "Havanera amb síncopa":["Habanera con síncopa","Syncopated habanera"],
@@ -388,7 +408,6 @@ const TR={
 "Un semitò (½) és la distància més petita: un trast a la guitarra i a l'ukelele, o la tecla del costat al piano. Un to (1) són dos semitons.":["Un semitono (½) es la distancia más pequeña: un traste en la guitarra y el ukelele, o la tecla de al lado en el piano. Un tono (1) son dos semitonos.","A semitone (½) is the smallest distance: one fret on guitar and ukulele, or the very next key on the piano. A tone (1) is two semitones."],
 "És l'escala menor harmònica: la setena nota està apujada un semitò perquè estiri més cap a casa.":["Es la escala menor armónica: la séptima nota está subida un semitono para que tire más hacia casa.","This is the harmonic minor scale: its seventh note is raised a semitone so that it pulls harder towards home."],
 "2. Agafa'n una sí i una no":["2. Coge una sí y una no","2. Take one, skip one"],
-"Comença per qualsevol nota de l'escala, salta la següent, agafa'n una, salta'n una altra i agafa'n una més. Ja tens un acord. Toca una nota del cercle per començar des d'allà.":["Empieza por cualquier nota de la escala, salta la siguiente, coge una, salta otra y coge una más. Ya tienes un acorde. Toca una nota del círculo para empezar desde ahí.","Start on any note of the scale, skip the next, take one, skip another and take one more. That is a chord. Tap a note on the circle to start from there."],
 "3. Compta la distància":["3. Cuenta la distancia","3. Count the distance"],
 "La distància entre les tres notes decideix com sona l'acord. No ho tries tu: ho decideix l'escala.":["La distancia entre las tres notas decide cómo suena el acorde. No lo eliges tú: lo decide la escala.","The distance between the three notes decides how the chord sounds. You do not choose it: the scale does."],
 "{0} semitons":["{0} semitonos","{0} semitones"],
@@ -473,11 +492,9 @@ const TR={
 "Dominants secundàries":["Dominantes secundarias","Secondary dominants"],
 "Porten a l'acord de sota":["Llevan al acorde de abajo","They lead to the chord below"],
 "Són acords de tensió. Cadascun empeny cap a l'acord que té just a sota, com si aquell fos casa per un moment. Posa'l just abans del seu acord.":["Son acordes de tensión. Cada uno empuja hacia el acorde que tiene justo debajo, como si ese fuera casa por un momento. Ponlo justo antes de su acorde.","These are tension chords. Each one pushes towards the chord right below it, as if that chord were home for a moment. Put it just before its chord."],
-"Són la dominant (V7) de cada grau. Porten la sensible de l'acord d'arribada, que resol pujant mig to. V/I és la dominant de la mateixa tonalitat.":["Son la dominante (V7) de cada grado. Llevan la sensible del acorde de llegada, que resuelve subiendo medio tono. V/I es la dominante de la propia tonalidad.","They are the dominant (V7) of each degree. They contain the leading note of the target chord, which resolves up a semitone. V/I is the dominant of the key itself."],
 "Intercanvi modal":["Intercambio modal","Modal interchange"],
 "Entra i surt per I, IV i V":["Entra y sal por I, IV y V","Enter and leave through I, IV and V"],
 "Són acords manllevats de la tonalitat menor que comença per la mateixa nota. Hi donen un color més fosc o nostàlgic sense canviar de tonalitat.":["Son acordes prestados de la tonalidad menor que empieza por la misma nota. Dan un color más oscuro o nostálgico sin cambiar de tonalidad.","These chords are borrowed from the minor key that starts on the same note. They add a darker or nostalgic colour without changing key."],
-"Venen de l'escala menor natural paral·lela, que rebaixa els graus 3, 6 i 7. El iv i el ii disminuït fan de subdominant menor.":["Vienen de la escala menor natural paralela, que rebaja los grados 3, 6 y 7. El iv y el ii disminuido hacen de subdominante menor.","They come from the parallel natural minor scale, which lowers degrees 3, 6 and 7. The iv and the diminished ii act as minor subdominant."],
 "Són els acords propis de la tonalitat menor. Sonen més foscos que els de major, i es poden barrejar en qualsevol ordre.":["Son los acordes propios de la tonalidad menor. Suenan más oscuros que los de mayor, y se pueden mezclar en cualquier orden.","These are the chords that belong to the minor key. They sound darker than the major ones, and you can mix them in any order."],
 "Surten de l'escala menor harmònica, amb el setè grau apujat. Per això V és major, vii és disminuït i ♭III és augmentat.":["Salen de la escala menor armónica, con el séptimo grado elevado. Por eso V es mayor, vii es disminuido y ♭III es aumentado.","They come from the harmonic minor scale, with a raised seventh degree. That is why V is major, vii is diminished and ♭III is augmented."],
 "Disminuïts i napolità":["Disminuidos y napolitano","Diminished and Neapolitan"],
@@ -494,17 +511,13 @@ const TR={
 "És casa: la cançó hi descansa, i sovint hi comença i hi acaba.":["Es casa: la canción descansa aquí, y a menudo empieza y acaba aquí.","This is home: the song rests here, and often starts and ends here."],
 "Tònica.":["Tónica.","Tonic."],
 "És el parent trist de {I}: hi comparteix dues notes, però és menor.":["Es el pariente triste de {I}: comparten dos notas, pero es menor.","It is the sad relative of {I}: they share two notes, but this one is minor."],
-"Relatiu menor, amb funció de tònica.":["Relativo menor, con función de tónica.","Relative minor, with tonic function."],
 "Obre la cançó i la fa avançar, sense gaire tensió.":["Abre la canción y la hace avanzar, sin mucha tensión.","It opens the song up and moves it forward, without much tension."],
 "Subdominant.":["Subdominante.","Subdominant."],
 "S'assembla a {IV}, però és més suau. Prepara molt bé {V}.":["Se parece a {IV}, pero es más suave. Prepara muy bien {V}.","It is similar to {IV}, but softer. It sets up {V} very well."],
-"Subdominant. Forma la cadència ii, V, I.":["Subdominante. Forma la cadencia ii, V, I.","Subdominant. It forms the ii, V, I cadence."],
 "Crea tensió i demana tornar a {I}.":["Crea tensión y pide volver a {I}.","It creates tension and wants to go back to {I}."],
 "Dominant. Conté la sensible, que resol a la tònica.":["Dominante. Contiene la sensible, que resuelve a la tónica.","Dominant. It contains the leading note, which resolves to the tonic."],
 "És delicat i una mica misteriós. Va bé de pas cap a {vi} o {IV}.":["Es delicado y un poco misterioso. Va bien de paso hacia {vi} o {IV}.","It is delicate and a little mysterious. It works well on the way to {vi} or {IV}."],
-"Comparteix dues notes amb I i dues amb V.":["Comparte dos notas con I y dos con V.","It shares two notes with I and two with V."],
 "És disminuït, i per això sona inestable. Vol resoldre a {I}.":["Es disminuido, y por eso suena inestable. Quiere resolver en {I}.","It is diminished, so it sounds unstable. It wants to resolve to {I}."],
-"Les seves tres notes són dins de V7: funció de dominant.":["Sus tres notas están dentro de V7: función de dominante.","Its three notes are all in V7: dominant function."],
 "És {V} amb una nota més, la sèptima, que fa més forta la tensió cap a casa.":["Es {V} con una nota más, la séptima, que refuerza la tensión hacia casa.","It is {V} with one more note, the seventh, which makes the pull towards home stronger."],
 "Dominant de la tonalitat, amb tríton entre la tercera i la sèptima.":["Dominante de la tonalidad, con tritono entre la tercera y la séptima.","Dominant of the key, with a tritone between the third and the seventh."],
 "És major i sona amb força, molt de rock i de blues.":["Es mayor y suena con fuerza, muy de rock y de blues.","It is major and sounds strong, very rock and blues."],
@@ -519,16 +532,12 @@ const TR={
 "Subdominant menor. En menor forma la cadència ii, V, i.":["Subdominante menor. En menor forma la cadencia ii, V, i.","Minor subdominant. In minor it forms the ii, V, i cadence."],
 "Tònica. Amb 7a porta la sèptima major de l'escala harmònica.":["Tónica. Con 7.ª lleva la séptima mayor de la escala armónica.","Tonic. With 7th, it takes the major seventh of the harmonic scale."],
 "És augmentat: sona estrany i suspès, com un somni.":["Es aumentado: suena extraño y suspendido, como un sueño.","It is augmented: it sounds strange and floating, like a dream."],
-"La cinquena augmentada és la sensible de la tonalitat.":["La quinta aumentada es la sensible de la tonalidad.","The augmented fifth is the leading note of the key."],
 "Fa avançar la cançó i manté el color fosc.":["Hace avanzar la canción y mantiene el color oscuro.","It moves the song forward and keeps the dark colour."],
 "És major: hi entra una mica de llum.":["Es mayor: entra un poco de luz.","It is major: a little light comes in."],
-"Submediant. Comparteix dues notes amb i.":["Submediante. Comparte dos notas con i.","Submediant. It shares two notes with i."],
 "Crea tensió i demana tornar a {i}.":["Crea tensión y pide volver a {i}.","It creates tension and wants to go back to {i}."],
 "Dominant major, gràcies a la sensible de l'escala harmònica.":["Dominante mayor, gracias a la sensible de la escala armónica.","Major dominant, thanks to the leading note of the harmonic scale."],
 "És disminuït i molt tens. Vol pujar mig to fins a {i}.":["Es disminuido y muy tenso. Quiere subir medio tono hasta {i}.","It is diminished and very tense. It wants to rise a semitone to {i}."],
-"Acord de sensible. Les seves tres notes són dins de V7.":["Acorde de sensible. Sus tres notas están dentro de V7.","Leading-note chord. Its three notes are all in V7."],
 "És disminuït i fosc. Prepara {V}.":["Es disminuido y oscuro. Prepara {V}.","It is diminished and dark. It sets up {V}."],
-"Subdominant. Forma la cadència ii, V, i.":["Subdominante. Forma la cadencia ii, V, i.","Subdominant. It forms the ii, V, i cadence."],
 "És el napolità: un acord major mig to per sobre de casa, molt dramàtic. La nota greu no és la que li dona nom, sinó la que va després de la barra.":["Es el napolitano: un acorde mayor medio tono por encima de casa, muy dramático. La nota grave no es la que le da nombre, sino la que va después de la barra.","This is the Neapolitan: a major chord a semitone above home, very dramatic. Its lowest note is not the one that names it, but the one after the slash."],
 "♭II en primera inversió (♭II6).":["♭II en primera inversión (♭II6).","♭II in first inversion (♭II6)."],
 "Fa de tensió cap a {x}, igual que {V} en fa cap a {I}. No és de la tonalitat, i per això sorprèn.":["Hace de tensión hacia {x}, igual que {V} la hace hacia {I}. No es de la tonalidad, y por eso sorprende.","It pulls towards {x}, just as {V} pulls towards {I}. It is not in the key, so it comes as a surprise."],
@@ -815,9 +824,9 @@ const TXT={
 M:{main:['Acords principals','Comença aquí i barreja\'ls',
   'Són els acords que surten de les notes de la tonalitat. Com que comparteixen notes, sonen bé en qualsevol ordre.','Són els set acords diatònics de l\'escala major: I i vi fan de tònica, IV i ii de subdominant, V i vii de dominant. El iii és ambigu, a prop de la tònica.','I IV V I'],
  dom:['Dominants secundàries','Porten a l\'acord de sota',
-  'Són acords de tensió. Cadascun empeny cap a l\'acord que té just a sota, com si aquell fos casa per un moment. Posa\'l just abans del seu acord.','Són la dominant (V7) de cada grau. Porten la sensible de l\'acord d\'arribada, que resol pujant mig to. V/I és la dominant de la mateixa tonalitat.','I V/IV IV I'],
+  'Són acords de tensió. Cadascun empeny cap a l\'acord que té just a sota, com si aquell fos casa per un moment. Posa\'l just abans del seu acord.','Són la dominant (V7) de cada grau. Porten la sensible de l\'acord d\'arribada, que resol pujant mig to. V/I és la dominant de la mateixa tonalitat. La cançó no canvia de tonalitat: només s\'hi acosta un moment.','I V/IV IV I'],
  mod:['Intercanvi modal','Entra i surt per I, IV i V',
-  'Són acords manllevats de la tonalitat menor que comença per la mateixa nota. Hi donen un color més fosc o nostàlgic sense canviar de tonalitat.','Venen de l\'escala menor natural paral·lela, que rebaixa els graus 3, 6 i 7. El iv i el ii disminuït fan de subdominant menor.','I IV iv I']},
+  'Són acords manllevats de la tonalitat menor que comença per la mateixa nota. Hi donen un color més fosc o nostàlgic sense canviar de tonalitat.','Venen de l\'escala menor natural paral·lela, que rebaixa els graus 3, 6 i 7. El iv i el ii disminuït fan de subdominant menor. Aquí hi ha els més habituals: l\'intercanvi modal també en pot agafar d\'altres modes.','I IV iv I']},
 m:{main:['Acords principals','Comença aquí i barreja\'ls',
   'Són els acords propis de la tonalitat menor. Sonen més foscos que els de major, i es poden barrejar en qualsevol ordre.','Surten de l\'escala menor harmònica, amb el setè grau apujat. Per això V és major, vii és disminuït i ♭III és augmentat.','i iv V i'],
  dom:['Disminuïts i napolità','Porten a V',
@@ -826,12 +835,12 @@ m:{main:['Acords principals','Comença aquí i barreja\'ls',
   'També són disminuïts inestables, però aquests empenyen cap a iv i ♭VI. Fes-los servir de pont just abans d\'un d\'aquests dos acords.','Són inversions d\'un mateix acord, que és alhora el vii°7 de iv i el de ♭VI. Les quatre notes estan separades per terceres menors.','i #iii iv V i']}};
 // per chord: [role for beginners, plain explanation, theory]
 const WHY={M:{I:['casa','És casa: la cançó hi descansa, i sovint hi comença i hi acaba.','Tònica.'],
-vi:['casa','És el parent trist de {I}: hi comparteix dues notes, però és menor.','Relatiu menor, amb funció de tònica.'],
+vi:['casa','És el parent trist de {I}: hi comparteix dues notes, però és menor.','Submediant, amb funció de tònica. És el relatiu menor.'],
 IV:['viatge','Obre la cançó i la fa avançar, sense gaire tensió.','Subdominant.'],
-ii:['viatge','S\'assembla a {IV}, però és més suau. Prepara molt bé {V}.','Subdominant. Forma la cadència ii, V, I.'],
+ii:['viatge','S\'assembla a {IV}, però és més suau. Prepara molt bé {V}.','Supertònica, amb funció de subdominant. Forma la cadència ii, V, I.'],
 V:['tensió','Crea tensió i demana tornar a {I}.','Dominant. Conté la sensible, que resol a la tònica.'],
-iii:['casa','És delicat i una mica misteriós. Va bé de pas cap a {vi} o {IV}.','Comparteix dues notes amb I i dues amb V.'],
-vii:['tensió','És disminuït, i per això sona inestable. Vol resoldre a {I}.','Les seves tres notes són dins de V7: funció de dominant.'],
+iii:['casa','És delicat i una mica misteriós. Va bé de pas cap a {vi} o {IV}.','Mediant, amb una funció ambigua, més a prop de la tònica: comparteix dues notes amb I i dues amb V. La tercera nota de l\'escala és la que diu si la tonalitat és major o menor.'],
+vii:['tensió','És disminuït, i per això sona inestable. Vol resoldre a {I}.','Acord de sensible, amb funció de dominant. Les seves tres notes són dins de V7.'],
 'V/I':['','És {V} amb una nota més, la sèptima, que fa més forta la tensió cap a casa.','Dominant de la tonalitat, amb tríton entre la tercera i la sèptima.'],
 bIII:['','És major i sona amb força, molt de rock i de blues.','Relatiu major de la tonalitat menor paral·lela.'],
 bVI:['','És major, ample i èpic, molt de banda sonora.','Sovint fa la cadència ♭VI, ♭VII, I.'],
@@ -839,12 +848,12 @@ iv:['','És la versió menor de {IV}. Fa un gir nostàlgic molt bonic abans de t
 bVII:['','És major i relaxat, molt de rock. Torna a {I} sense gaire tensió.','Subtònica. En la cadència ♭VII, I no hi ha sensible.'],
 iid:['','És disminuït i fosc. Va bé de pas cap a {V}.','Subdominant menor. En menor forma la cadència ii, V, i.']},
 m:{i:['casa','És casa: la cançó hi descansa, i sovint hi comença i hi acaba.','Tònica. Amb 7a porta la sèptima major de l\'escala harmònica.'],
-III:['','És augmentat: sona estrany i suspès, com un somni.','La cinquena augmentada és la sensible de la tonalitat.'],
+III:['','És augmentat: sona estrany i suspès, com un somni.','Mediant, amb una funció ambigua, entre la tònica i la dominant. La cinquena augmentada és la sensible de la tonalitat.'],
 iv:['viatge','Fa avançar la cançó i manté el color fosc.','Subdominant.'],
-VI:['viatge','És major: hi entra una mica de llum.','Submediant. Comparteix dues notes amb i.'],
+VI:['viatge','És major: hi entra una mica de llum.','Submediant. Comparteix dues notes amb i i dues amb iv, i sovint fa de subdominant.'],
 V:['tensió','Crea tensió i demana tornar a {i}.','Dominant major, gràcies a la sensible de l\'escala harmònica.'],
-vii:['tensió','És disminuït i molt tens. Vol pujar mig to fins a {i}.','Acord de sensible. Les seves tres notes són dins de V7.'],
-ii:['','És disminuït i fosc. Prepara {V}.','Subdominant. Forma la cadència ii, V, i.'],
+vii:['tensió','És disminuït i molt tens. Vol pujar mig to fins a {i}.','Acord de sensible, amb funció de dominant. Les seves tres notes són dins de V7.'],
+ii:['','És disminuït i fosc. Prepara {V}.','Supertònica, amb funció de subdominant. Forma la cadència ii, V, i.'],
 bII:['','És el napolità: un acord major mig to per sobre de casa, molt dramàtic. La nota greu no és la que li dona nom, sinó la que va després de la barra.','♭II en primera inversió (♭II6).']}};
 const NEXT={M:{I:['IV','V','vi'],vi:['IV','ii','V'],IV:['V','I','ii'],ii:['V','IV'],V:['I','vi','IV'],iii:['vi','IV']},m:{i:['iv','VI','V'],iv:['V','i'],VI:['iv','V'],V:['i','VI']}};
 const nameOf=(m,id)=>chord(m,id,0).name;
@@ -960,9 +969,17 @@ function bar(){
 }
 const EASY={M:[['I V vi IV','La clàssica del pop'],['I IV V I','Tres acords i llestos'],['vi IV I V','Comença trista i s\'obre'],['I vi IV V','Balada dels anys cinquanta']],m:[['i iv V i','Fosca i senzilla'],['i VI iv V','Balada trista'],['i VI V i','Dramàtica'],['i iv VI V','Va creixent']]};
 const ideaSet=()=>L()===1?EASY:IDEAS;
-const IDEAS={M:[['I V vi IV','La clàssica del pop'],['vi IV V I','Només acords principals'],['I V/IV IV V','Amb dominant secundària'],['IV V bVII I','Amb intercanvi modal'],['I V/IV IV bVI','Amb tots dos colors'],['ii V I vi','Aire de jazz']],
-m:[['i vii VI V','Només acords principals'],['iv V i #iii','Amb disminuït secundari'],['i VI bII V','Amb acord napolità'],['i bII #iv V','Napolità i disminuït']]};
-function ideas(){const now=S.song.map(i=>i.m+i.k+i.id).join(' ');$('ideas').innerHTML=ideaSet()[S.mode].map(([p,t],i)=>`<button data-i="${i}" aria-pressed="${now===p.split(' ').map(id=>S.mode+S.k+id).join(' ')}"><b>${p.split(' ').map(id=>chord(S.mode,id,S.sev).name).join(' ')}</b><span>${T(t)}</span></button>`).join('')}
+const IDEAS={M:[['vi IV V I','Només acords principals','Tots quatre són de la mateixa família, i per això sempre encaixen.'],
+ ['I V vi IV','La clàssica del pop','També són tots principals. La fan servir moltes cançons.'],
+ ['ii V I vi','Aire de jazz','També són tots principals: {ii} prepara {V}, i {V} torna a {I}, que és casa.'],
+ ['I V/IV IV V','Amb dominant secundària','{V/IV} té una nota de fora que empeny cap a {IV}.'],
+ ['IV V bVII I','Amb intercanvi modal','{bVII} és un acord manllevat de la tonalitat menor, i sorprèn abans de tornar a casa.'],
+ ['I V/IV IV bVI','Amb tots dos colors','{V/IV} empeny cap a {IV}, i {bVI} és manllevat de la tonalitat menor.']],
+m:[['i vii VI V','Només acords principals','Tots quatre són de la mateixa família, i per això sempre encaixen.'],
+ ['iv V i #iii','Amb disminuït secundari','{#iii} és un acord de pas que empeny cap a {iv} quan la roda torna a començar.'],
+ ['i VI bII V','Amb acord napolità','{bII} és un acord major molt dramàtic, que porta cap a {V}.'],
+ ['i bII #iv V','Napolità i disminuït','{bII} i {#iv} venen de fora, i tots dos porten cap a {V}.']]};
+function ideas(){const now=S.song.map(i=>i.m+i.k+i.id).join(' ');$('ideas').innerHTML=ideaSet()[S.mode].map(([p,t,d],i)=>`<button data-i="${i}" aria-pressed="${now===p.split(' ').map(id=>S.mode+S.k+id).join(' ')}"><b>${p.split(' ').map(id=>chord(S.mode,id,S.sev).name).join(' ')}</b><span>${T(t)}</span>${d?`<em>${T(d).replace(/\{([^}]+)\}/g,(_,id)=>chord(S.mode,id,S.sev).name)}</em>`:''}</button>`).join('')}
 const DIC=[[1,'Acord','Són tres notes o més que sonen alhora. La nota que li dona nom es diu fonamental, i als dibuixos la veuràs en corall (al piano, dins d\'un cercle blanc).',''],
 [1,'Tonalitat','És la família de notes de la cançó, i té una nota que fa de casa. Si et queda massa aguda o massa greu per cantar, canvia la nota principal a dalt i tota la cançó es mou.',''],
 [1,'Acord major','Sona obert i alegre. S\'escriu només amb el nom de la nota.','maj'],
@@ -991,6 +1008,7 @@ function whyChords(){
  sc.forEach((x,i)=>{s+=`<g class="rn" data-w="${i}"><circle cx="${X(x)}" cy="36" r="8" fill="var(--accent-9)"/><text x="${X(x)}" y="18" font-size="${S.lat?11.5:15}" font-weight="700" fill="var(--gray-12)">${nm(i)}</text></g>`;
   if(i){const p=sc[i-1],d=x-p;s+=`<path d="M${X(p)+3} 52q0 7 7 7H${X(x)-10}q7 0 7-7" fill="none" stroke="var(--accent-8)" stroke-width="1.5"/><text x="${(X(p)+X(x))/2}" y="75" font-size="13" fill="var(--accent-11)">${d===1?'½':d===2?'1':'1½'}</text>`}});
  $('ruler').innerHTML=s+'</svg>';
+ $('w2a').textContent=T('Ara fem l\'acord {0}, el de color blau fosc.',c.name);$('w2').textContent=T('Comença per {0}, salta {1}, agafa {2}, salta {3} i agafa {4}. Ja el tens! Toca una altra nota del cercle per fer un altre acord.',...[0,1,2,3,4].map(j=>nm(built+j)));
  const at=i=>[150+104*Math.sin(i*2*Math.PI/7),134-104*Math.cos(i*2*Math.PI/7)].map(v=>+v.toFixed(1)),tri=[0,2,4].map(j=>at((built+j)%7));
  $('ring').innerHTML=`<svg viewBox="0 0 300 268" role="group" aria-label="${T('Cercle de les set notes')}" font-family="system-ui,sans-serif" text-anchor="middle"><circle cx="150" cy="134" r="104" fill="none" stroke="var(--gray-6)" stroke-width="2"/><path d="M${tri.join('L')}Z" fill="var(--accent-3)" stroke="var(--accent-9)" stroke-width="2" stroke-linejoin="round"/>`+
   [0,1,2,3,4,5,6].map(i=>{const[x,y]=at(i),k=mod(i-built,7);return`<g class="bn ${k===0?'take root':k===2||k===4?'take':''}" data-b="${i}" role="button" tabindex="0" aria-label="${nm(i)}"><circle cx="${x}" cy="${y}" r="25"/><text x="${x}" y="${y+6}" font-size="${S.lat?15:18}">${nm(i)}</text></g>`}).join('')+'</svg>';
